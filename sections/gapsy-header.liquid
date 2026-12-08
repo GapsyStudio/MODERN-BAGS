@@ -158,8 +158,8 @@
   .gapsy-header__logo-img { width: var(--gh-logo-img); height: auto; display: block; }
   .gapsy-header__list { display: flex; align-items: center; gap: 3rem; }
   .gapsy-header__nav { margin-right: 5rem; } /* the menu sits a little left of centre, as in the design */
-  .gapsy-header__link { position: relative; font-size: var(--gh-nav); font-weight: 500; line-height: 1; text-transform: uppercase; color: var(--gapsy-grey-100); }
-  .gapsy-header__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.3em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--gapsy-ease); }
+  .gapsy-header__link { position: relative; display: inline-block; padding-block: 0.625rem; font-size: var(--gh-nav); font-weight: 500; line-height: 1; text-transform: uppercase; color: var(--gapsy-grey-100); }
+  .gapsy-header__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--gapsy-ease); }
   .gapsy-header__link.is-active::after { transform: scaleX(1); }
   @media (hover: hover) { .gapsy-header__link:hover::after { transform: scaleX(1); transform-origin: left; } }
   .gapsy-header__actions { justify-self: end; display: flex; align-items: center; gap: 1rem; }

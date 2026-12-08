@@ -87,6 +87,42 @@
         "label": "Swatch colours",
         "default": "Olive: #6E6B2F\nPink: #F2A7C3\nBurgundy: #6B1E2C\nBlack: #111111\nRuby: #9B111E\nCrimson: #B3122F\nWhite: #F4F1EA\nBeige: #D8C2A3\nBrown: #7A4A2A",
         "info": "One per line: Colour name: #hex. Used for colour dots when the option value has no Shopify swatch."
+      },
+      {
+        "type": "header",
+        "content": "SEO"
+      },
+      {
+        "type": "text",
+        "id": "gapsy_seo_home_title",
+        "label": "Home page title",
+        "info": "50–60 characters. Empty = store name.",
+        "default": "MODERN BAGS — Everyday, Statement & Mini Handbags"
+      },
+      {
+        "type": "textarea",
+        "id": "gapsy_seo_home_description",
+        "label": "Home page meta description",
+        "info": "150–160 characters. Also used where a page has no description of its own.",
+        "default": "Leather handbags for every day and every look: everyday totes, statement shoulder bags and mini bags. Free shipping from $150 and 30-day returns."
+      },
+      {
+        "type": "text",
+        "id": "gapsy_seo_all_title",
+        "label": "All products page title",
+        "default": "Shop All Bags"
+      },
+      {
+        "type": "text",
+        "id": "gapsy_seo_collections_title",
+        "label": "Collections page title",
+        "default": "Bag Collections"
+      },
+      {
+        "type": "image_picker",
+        "id": "gapsy_share_image",
+        "label": "Social share image (og:image)",
+        "info": "Used when a page has no image of its own. 1200 × 630 works best."
       }
     ]
   },

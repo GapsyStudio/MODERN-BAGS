@@ -37,3 +37,32 @@
 {{ 'lenis.css' | asset_url | stylesheet_tag }}
 {{ 'gapsy.css' | asset_url | stylesheet_tag }}
 {{ 'gapsy-pages.css' | asset_url | stylesheet_tag }}
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": {{ request.origin | append: '/#organization' | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }}
+          {%- if settings.gapsy_share_image != blank -%},
+          "logo": {{ settings.gapsy_share_image | image_url: width: 600 | prepend: 'https:' | json }}
+          {%- endif %}
+        },
+        {
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }},
+          "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}

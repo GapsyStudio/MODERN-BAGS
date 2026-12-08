@@ -191,10 +191,10 @@ svg.gapsy-card__image { object-fit: cover; padding: 0; }
 .gapsy-drawer__name:hover { color: var(--gapsy-primary); }
 .gapsy-drawer__variant { font-size: 0.875rem; color: var(--gapsy-grey-80); }
 .gapsy-drawer__row { display: flex; align-items: center; gap: 1rem; margin-top: auto; padding-top: 0.5rem; }
-.gapsy-qty--sm { height: 2.5rem; }
-.gapsy-qty--sm .gapsy-qty__btn { width: 2.25rem; font-size: 1.125rem; }
+.gapsy-qty--sm { height: 2.75rem; }
+.gapsy-qty--sm .gapsy-qty__btn { width: 2.75rem; font-size: 1.125rem; }
 .gapsy-qty__value { min-width: 1.5rem; text-align: center; font-weight: 500; font-size: 1rem; }
-.gapsy-drawer__remove { padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; text-decoration: underline; color: var(--gapsy-grey-80); cursor: pointer; }
+.gapsy-drawer__remove { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; font: inherit; font-size: 0.875rem; text-decoration: underline; color: var(--gapsy-grey-80); cursor: pointer; }
 .gapsy-drawer__remove:hover { color: var(--gapsy-primary); }
 .gapsy-drawer__price { font-family: var(--gapsy-font-condensed); font-weight: 700; font-size: 1.625rem; line-height: 1.1; }
 .gapsy-drawer__empty { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 3rem 0; font-size: 1.125rem; color: var(--gapsy-grey-80); }
@@ -206,7 +206,7 @@ svg.gapsy-card__image { object-fit: cover; padding: 0; }
 .gapsy-drawer__total strong { font-weight: 700; font-size: 2.25rem; }
 .gapsy-drawer__note { font-size: 0.875rem; color: var(--gapsy-grey-80); }
 .gapsy-drawer__form { margin: 0.5rem 0 0; }
-.gapsy-drawer__view { align-self: center; font-size: 0.9375rem; text-decoration: underline; }
+.gapsy-drawer__view { align-self: center; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.9375rem; text-decoration: underline; }
 .gapsy-drawer__view:hover { color: var(--gapsy-primary); }
 @media (max-width: 767px) {
   .gapsy-drawer__head, .gapsy-drawer__ship, .gapsy-drawer__body, .gapsy-drawer__foot { padding-left: 1.25rem; padding-right: 1.25rem; }

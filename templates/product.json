@@ -60,7 +60,7 @@
         "link_label": "View all",
         "anchor_id": "",
         "limit": 4,
-        "columns": 4
+        "columns": "4"
       }
     }
   },

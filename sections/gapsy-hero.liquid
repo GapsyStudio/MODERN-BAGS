@@ -52,18 +52,20 @@
     {%- endif -%}
 
     {%- if s.show_left_image -%}
-      <a class="gapsy-hero__photo gapsy-hero__photo--left{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.left_image_link != blank %} href="{{ s.left_image_link }}" aria-label="{{ s.left_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.left_speed }}">
+      {%- assign ph_tag = "div" -%}{%- if s.left_image_link != blank -%}{%- assign ph_tag = "a" -%}{%- endif -%}
+      <{{ ph_tag }} class="gapsy-hero__photo gapsy-hero__photo--left{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.left_image_link != blank %} href="{{ s.left_image_link }}" aria-label="{{ s.left_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.left_speed }}">
         <span class="gapsy-media gapsy-hero__photo-media" data-hero-photo-media>
           {%- render 'gapsy-image', image: s.left_image, sizes: '(min-width: 992px) 14vw, 30vw', loading: 'eager' -%}
         </span>
-      </a>
+      </{{ ph_tag }}>
     {%- endif -%}
     {%- if s.show_right_image -%}
-      <a class="gapsy-hero__photo gapsy-hero__photo--right{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.right_image_link != blank %} href="{{ s.right_image_link }}" aria-label="{{ s.right_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.right_speed }}">
+      {%- assign ph_tag = "div" -%}{%- if s.right_image_link != blank -%}{%- assign ph_tag = "a" -%}{%- endif -%}
+      <{{ ph_tag }} class="gapsy-hero__photo gapsy-hero__photo--right{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.right_image_link != blank %} href="{{ s.right_image_link }}" aria-label="{{ s.right_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.right_speed }}">
         <span class="gapsy-media gapsy-hero__photo-media" data-hero-photo-media>
           {%- render 'gapsy-image', image: s.right_image, sizes: '(min-width: 992px) 20vw, 34vw', loading: 'eager' -%}
         </span>
-      </a>
+      </{{ ph_tag }}>
     {%- endif -%}
 
     {%- if s.intro_animation and s.show_counter -%}
@@ -139,7 +141,7 @@
   /* main call to action: under the bottom-left text on desktop, in the flow under the photo on mobile */
   .gapsy-hero__cta { position: absolute; z-index: 3; left: 3.5625rem; top: calc(var(--hero-stage-top) + 41.25rem); display: flex; align-items: center; gap: 1.75rem; }
   .gapsy-section .gapsy-hero__btn { min-height: 3.25rem; padding: 0 1.75rem; font-family: var(--gapsy-font-display); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; }
-  .gapsy-hero__link { position: relative; font-family: var(--gapsy-font-display); font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-text); text-decoration: none; }
+  .gapsy-hero__link { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--gapsy-font-display); font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-text); text-decoration: none; }
   .gapsy-hero__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.2em; height: 1px; background: currentColor; transform-origin: right; transition: transform 0.5s var(--gapsy-ease); }
   @media (hover: hover) { .gapsy-hero__link:hover::after { transform: scaleX(0); } }
   .gapsy-hero__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

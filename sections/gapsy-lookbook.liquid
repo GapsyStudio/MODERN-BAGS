@@ -13,7 +13,8 @@
   style="--lb-bg: {{ s.background }}; --lb-text: {{ s.text_color }}; background: {{ s.background }}; color: {{ s.text_color }};"
 >
   <div class="gapsy-lookbook__intro gapsy-lookbook__intro--mobile gapsy-container">
-    {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile -%}
+    {%- comment -%} Same heading as the desktop intro: only one real <h2> in the DOM, this copy is a role="heading" div. {%- endcomment -%}
+    {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile, tag: 'div', attrs: 'role="heading" aria-level="2"' -%}
     {%- if s.text != blank -%}<p class="gapsy-lookbook__text">{{ s.text }}</p>{%- endif -%}
   </div>
   <div class="gapsy-lookbook__sticky" data-lookbook-sticky>

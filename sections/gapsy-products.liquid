@@ -61,11 +61,9 @@
 
 {% stylesheet %}
   .gapsy-products__grid { display: grid; grid-template-columns: repeat(var(--prod-cols, 3), 1fr); gap: 3rem 1.25rem; align-items: start; margin-top: var(--prod-gap, 2.5rem); }
-  /* even (default): one card height, the middle column steps down 48px for an editorial rhythm — titles and prices stay aligned per column */
+  /* even (default): every card the same height, so titles and prices sit on one line */
   .gapsy-products--even .gapsy-products__item { --card-h: var(--h1, 27.1875rem); }
-  .gapsy-products--even .gapsy-products__item:nth-child(3n + 2) { margin-top: 3rem; }
-  .gapsy-products--even.gapsy-products--cols-4 .gapsy-products__item { margin-top: 0; --card-h: 22rem; }
-  .gapsy-products--even.gapsy-products--cols-4 .gapsy-products__item:nth-child(even) { margin-top: 3rem; }
+  .gapsy-products--even.gapsy-products--cols-4 .gapsy-products__item { --card-h: 22rem; }
   /* staggered: three different heights (the first design) */
   .gapsy-products--staggered .gapsy-products__item:nth-child(3n + 1) { --card-h: var(--h1, 27.1875rem); }
   .gapsy-products--staggered .gapsy-products__item:nth-child(3n + 2) { --card-h: var(--h2, 20rem); }
@@ -78,7 +76,6 @@
     .gapsy-products__item { flex: 0 0 72vw; scroll-snap-align: start; scroll-margin-left: var(--gapsy-gutter); }
     .gapsy-products__item:nth-child(n) { --card-h: 92vw; }
     .gapsy-products__more { margin-top: 2.5rem; }
-    .gapsy-products--even .gapsy-products__item:nth-child(n) { margin-top: 0; }
   }
   @media (max-width: 767px) {
     /* mobile grid 2 × 2 instead of a swipe row */
@@ -108,10 +105,10 @@
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "text", "id": "collection_handle", "label": "Collection handle (fallback)", "default": "best-sellers" },
     { "type": "range", "id": "limit", "label": "Number of products", "min": 2, "max": 12, "step": 1, "default": 3 },
-    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 4, "step": 1, "default": 3 },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "3" },
     { "type": "text", "id": "option_name", "label": "Swatch option name", "default": "Color", "info": "Product option shown as round swatches. Each colour uses its variant image." },
     { "type": "header", "content": "Cards" },
-    { "type": "select", "id": "layout", "label": "Card layout", "options": [{ "value": "even", "label": "Same height, middle column lower" }, { "value": "staggered", "label": "Three heights (staggered)" }], "default": "even" },
+    { "type": "select", "id": "layout", "label": "Card layout", "options": [{ "value": "even", "label": "Same height" }, { "value": "staggered", "label": "Three heights (staggered)" }], "default": "even" },
     { "type": "checkbox", "id": "mobile_grid", "label": "Mobile: 2 × 2 grid instead of a swipe row", "default": true },
     { "type": "range", "id": "height_1", "label": "Card photo height / card 1 (px @1440)", "min": 240, "max": 700, "step": 5, "default": 435 },
     { "type": "range", "id": "height_2", "label": "Card 2 photo height (px @1440)", "min": 240, "max": 700, "step": 5, "default": 320 },

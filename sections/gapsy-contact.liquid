@@ -36,24 +36,24 @@
         <div class="gapsy-contact__row" data-page-fade>
           <label class="gapsy-field">
             <span class="gapsy-field__label">{{ s.name_label }} *</span>
-            <input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}" data-field>
-            <span class="gapsy-field__error" data-error>{{ s.required_error }}</span>
+            <input type="text" name="contact[name]" aria-describedby="ContactError-name-{{ section.id }}" autocomplete="name" required value="{{ form.name }}" data-field>
+            <span class="gapsy-field__error" id="ContactError-name-{{ section.id }}" data-error>{{ s.required_error }}</span>
           </label>
           <label class="gapsy-field">
             <span class="gapsy-field__label">{{ s.email_label }} *</span>
-            <input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}" data-field data-type="email">
-            <span class="gapsy-field__error" data-error>{{ s.email_error }}</span>
+            <input type="email" name="contact[email]" aria-describedby="ContactError-email-{{ section.id }}" autocomplete="email" required value="{{ form.email }}" data-field data-type="email">
+            <span class="gapsy-field__error" id="ContactError-email-{{ section.id }}" data-error>{{ s.email_error }}</span>
           </label>
         </div>
         <label class="gapsy-field" data-page-fade>
           <span class="gapsy-field__label">{{ s.phone_label }}</span>
-          <input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}" data-field data-type="phone">
-          <span class="gapsy-field__error" data-error>{{ s.phone_error }}</span>
+          <input type="tel" name="contact[phone]" aria-describedby="ContactError-phone-{{ section.id }}" autocomplete="tel" value="{{ form.phone }}" data-field data-type="phone">
+          <span class="gapsy-field__error" id="ContactError-phone-{{ section.id }}" data-error>{{ s.phone_error }}</span>
         </label>
         <label class="gapsy-field" data-page-fade>
           <span class="gapsy-field__label">{{ s.message_label }} *</span>
-          <textarea name="contact[body]" rows="6" required data-field>{{ form.body }}</textarea>
-          <span class="gapsy-field__error" data-error>{{ s.required_error }}</span>
+          <textarea name="contact[body]" aria-describedby="ContactError-body-{{ section.id }}" rows="6" required data-field>{{ form.body }}</textarea>
+          <span class="gapsy-field__error" id="ContactError-body-{{ section.id }}" data-error>{{ s.required_error }}</span>
         </label>
         <button type="submit" class="gapsy-btn gapsy-contact__submit" data-page-fade>
           <span>{{ s.submit_label }}</span>

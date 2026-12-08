@@ -19,6 +19,28 @@
 >
 
 {%- liquid
+  # Gapsy SEO overrides (theme settings → Modern Bags · Brand → SEO): home title/description,
+  # names for /collections/all and /collections, description fallback, share image fallback.
+  assign page_title = page_title
+  assign page_description = page_description
+  if request.page_type == 'index' and settings.gapsy_seo_home_title != blank
+    assign page_title = settings.gapsy_seo_home_title
+  elsif request.page_type == 'collection' and collection.handle == 'all' and settings.gapsy_seo_all_title != blank
+    assign page_title = settings.gapsy_seo_all_title
+  elsif request.page_type == 'list-collections' and settings.gapsy_seo_collections_title != blank
+    assign page_title = settings.gapsy_seo_collections_title
+  endif
+  if page_description == blank or request.page_type == 'index'
+    if request.page_type == 'collection' and collection.description != blank
+      assign page_description = collection.description | strip_html | truncate: 160
+    elsif request.page_type == 'collection'
+      assign page_description = collection.title | append: ' by MODERN BAGS: leather handbags for every day. Free shipping from $150 and 30-day returns.'
+    else
+      assign page_description = settings.gapsy_seo_home_description | default: page_description
+    endif
+  endif
+  assign page_image = page_image | default: settings.gapsy_share_image
+
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
