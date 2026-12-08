@@ -33,7 +33,7 @@
   if page_description == blank or request.page_type == 'index'
     if request.page_type == 'collection' and collection.description != blank
       assign page_description = collection.description | strip_html | truncate: 160
-    elsif request.page_type == 'collection'
+    elsif request.page_type == 'collection' and collection.handle != 'all'
       assign page_description = collection.title | append: ' by MODERN BAGS: leather handbags for every day. Free shipping from $150 and 30-day returns.'
     else
       assign page_description = settings.gapsy_seo_home_description | default: page_description
