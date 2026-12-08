@@ -23,7 +23,7 @@
     }, { passive: true });
     document.addEventListener('pointerover', (e) => {
       const lab = e.target.closest('[data-cursor]');
-      const link = e.target.closest('a, button, label, select, [role="button"]');
+      const link = e.target.closest('a, button, label, select, input, textarea, [role="button"]');
       cursor.classList.toggle('is-label', !!lab);
       cursor.classList.toggle('is-link', !lab && !!link);
       if (lab) text.textContent = lab.dataset.cursor;

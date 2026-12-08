@@ -53,7 +53,6 @@
     const barBtn = el.querySelector('[data-product-bar-add]');
     const track = el.querySelector('[data-product-track]');
     const slides = [...el.querySelectorAll('[data-product-slide]')];
-    const indexEl = el.querySelector('[data-product-index]');
     const labels = { add: addBtn.dataset.addLabel || 'Add to cart', soldOut: addBtn.dataset.soldOutLabel || 'Sold out' };
 
     const selected = () => [...el.querySelectorAll('[data-option-index]:checked')].sort((a, b) => a.dataset.optionIndex - b.dataset.optionIndex).map((i) => i.value);
@@ -137,8 +136,8 @@
     const fitSticky = () => {
       if (!sticky) return;
       if (!desktop) { sticky.style.top = ''; return; }
-      const gap = Gapsy.rem(2);
-      sticky.style.top = `${Math.min(gap, window.innerHeight - sticky.offsetHeight - gap)}px`;
+      const gap = Gapsy.rem(6); // below the sticky header
+      sticky.style.top = `${Math.min(gap, window.innerHeight - sticky.offsetHeight - Gapsy.rem(2))}px`;
     };
     fitSticky();
     on(window, 'resize', fitSticky);
@@ -170,20 +169,18 @@
       on(barBtn, 'click', () => (form.requestSubmit ? form.requestSubmit() : addBtn.click()));
     }
 
-    // mobile gallery counter
-    if (track && indexEl) {
-      on(track, 'scroll', () => { indexEl.textContent = Math.round(track.scrollLeft / track.clientWidth) + 1; });
+    // mobile gallery: dots follow the swipe
+    const dots = [...el.querySelectorAll('.gapsy-product__dot')];
+    if (track && dots.length) {
+      on(track, 'scroll', () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+      });
     }
 
-    if (!reduce) {
-      const title = el.querySelector('[data-product-title]');
-      const chars = Gapsy.split(title, 'chars');
-      const tl = gsap.timeline({ delay: 0.1 });
-      tl.from(chars, { yPercent: 110, duration: 0.9, ease: 'power3.out', stagger: 0.02 })
-        .from(el.querySelectorAll('[data-product-fade]'), { y: 24, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07 }, 0.15)
-        .from(slides.slice(document.documentElement.hasAttribute('data-vt-arrived') ? 1 : 0, desktop ? 2 : 1), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', stagger: 0.12, clearProps: 'clipPath' }, 0);
-      slides.slice(desktop ? 2 : 1).forEach((s) => desktop && Gapsy.revealImage(s));
-    }
+    // Title, price, options and the button are visible at once (no load animation on commercial content);
+    // only the lower gallery photos reveal while scrolling on desktop.
+    if (!reduce && desktop) slides.slice(2).forEach((s) => Gapsy.revealImage(s));
 
     return () => { off.forEach((f) => f()); clearTimeout(toastTimer); };
   });

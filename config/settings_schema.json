@@ -112,17 +112,16 @@
       {
         "type": "checkbox",
         "id": "gapsy_page_transition",
-        "label": "Page transition (gradient stripes)",
+        "label": "Page transition (soft fade)",
+        "info": "150 ms out, 250 ms in. Content is never hidden while the next page loads.",
         "default": true
       },
       {
-        "type": "range",
-        "id": "gapsy_transition_stripes",
-        "label": "Transition stripes",
-        "min": 3,
-        "max": 10,
-        "step": 1,
-        "default": 6
+        "type": "checkbox",
+        "id": "gapsy_intro_once",
+        "label": "Hero intro only on the first visit",
+        "info": "The loader + intro play once per browser session; later visits to the home page show it at once.",
+        "default": true
       },
       {
         "type": "checkbox",

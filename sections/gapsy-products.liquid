@@ -13,19 +13,24 @@
     assign col = collections[s.collection_handle]
   endif
   assign limit = s.limit
+  assign current_id = product.id
 -%}
 <section
-  class="gapsy-section gapsy-products gapsy-pad"
+  class="gapsy-section gapsy-products gapsy-pad gapsy-products--{{ s.layout | default: 'even' }} gapsy-products--cols-{{ s.columns | default: 3 }}{% if s.mobile_grid %} gapsy-products--m-grid{% endif %}"
   data-gapsy-section="products"
   {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
-  style="--gapsy-pt: {{ s.padding_top | divided_by: 16.0 }}rem; --gapsy-pb: {{ s.padding_bottom | divided_by: 16.0 }}rem; --prod-gap: {{ s.heading_gap | divided_by: 16.0 }}rem; --h1: {{ s.height_1 | divided_by: 16.0 }}rem; --h2: {{ s.height_2 | divided_by: 16.0 }}rem; --h3: {{ s.height_3 | divided_by: 16.0 }}rem; --card-bg: {{ s.card_background }}; background: {{ s.background }}; color: {{ s.text_color }};"
+  style="--gapsy-pt: {{ s.padding_top | divided_by: 16.0 }}rem; --gapsy-pb: {{ s.padding_bottom | divided_by: 16.0 }}rem; --prod-gap: {{ s.heading_gap | divided_by: 16.0 }}rem; --prod-cols: {{ s.columns | default: 3 }}; --h1: {{ s.height_1 | divided_by: 16.0 }}rem; --h2: {{ s.height_2 | divided_by: 16.0 }}rem; --h3: {{ s.height_3 | divided_by: 16.0 }}rem; --card-bg: {{ s.card_background }}; background: {{ s.background }}; color: {{ s.text_color }};"
 >
   <div class="gapsy-container">
     {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile -%}
 
     <ul class="gapsy-products__grid" role="list">
       {%- if col != blank and col.products_count > 0 -%}
-        {%- for product in col.products limit: limit -%}
+        {%- assign shown = 0 -%}
+        {%- for product in col.products -%}
+          {%- if product.id == current_id -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
           <li class="gapsy-products__item" data-product-item>
             {%- render 'gapsy-product-card', product: product, option_name: s.option_name, sizes: '(min-width: 992px) 31vw, 72vw' -%}
           </li>
@@ -54,10 +59,16 @@
 </section>
 
 {% stylesheet %}
-  .gapsy-products__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 1.25rem; align-items: start; margin-top: var(--prod-gap, 2.5rem); }
-  .gapsy-products__item:nth-child(3n + 1) { --card-h: var(--h1, 27.1875rem); }
-  .gapsy-products__item:nth-child(3n + 2) { --card-h: var(--h2, 20rem); }
-  .gapsy-products__item:nth-child(3n + 3) { --card-h: var(--h3, 30.75rem); }
+  .gapsy-products__grid { display: grid; grid-template-columns: repeat(var(--prod-cols, 3), 1fr); gap: 3rem 1.25rem; align-items: start; margin-top: var(--prod-gap, 2.5rem); }
+  /* even (default): one card height, the middle column steps down 48px for an editorial rhythm — titles and prices stay aligned per column */
+  .gapsy-products--even .gapsy-products__item { --card-h: var(--h1, 27.1875rem); }
+  .gapsy-products--even .gapsy-products__item:nth-child(3n + 2) { margin-top: 3rem; }
+  .gapsy-products--even.gapsy-products--cols-4 .gapsy-products__item { margin-top: 0; --card-h: 22rem; }
+  .gapsy-products--even.gapsy-products--cols-4 .gapsy-products__item:nth-child(even) { margin-top: 3rem; }
+  /* staggered: three different heights (the first design) */
+  .gapsy-products--staggered .gapsy-products__item:nth-child(3n + 1) { --card-h: var(--h1, 27.1875rem); }
+  .gapsy-products--staggered .gapsy-products__item:nth-child(3n + 2) { --card-h: var(--h2, 20rem); }
+  .gapsy-products--staggered .gapsy-products__item:nth-child(3n + 3) { --card-h: var(--h3, 30.75rem); }
   .gapsy-products__more { display: flex; justify-content: center; margin-top: 2.3rem; }
 
   @media (max-width: 991px) {
@@ -66,6 +77,17 @@
     .gapsy-products__item { flex: 0 0 72vw; scroll-snap-align: start; scroll-margin-left: var(--gapsy-gutter); }
     .gapsy-products__item:nth-child(n) { --card-h: 92vw; }
     .gapsy-products__more { margin-top: 2.5rem; }
+    .gapsy-products--even .gapsy-products__item:nth-child(n) { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    /* mobile grid 2 × 2 instead of a swipe row */
+    .gapsy-products--m-grid .gapsy-products__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 0.75rem; overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .gapsy-products--m-grid .gapsy-products__item:nth-child(n) { --card-h: 52vw; }
+    .gapsy-products--m-grid .gapsy-products__item:last-child:nth-child(odd) { grid-column: span 2; --card-h: 80vw; }
+    .gapsy-products--m-grid .gapsy-card__swatches { display: none; }
+    .gapsy-products--m-grid .gapsy-card__info { flex-direction: column; gap: 0.125rem; }
+    .gapsy-products--m-grid .gapsy-section .gapsy-card__title, .gapsy-products--m-grid .gapsy-card__title { font-size: 1.25rem; }
+    .gapsy-products--m-grid .gapsy-card__price { font-size: 1.25rem; }
   }
   @media (min-width: 768px) and (max-width: 991px) { .gapsy-products__item { flex-basis: 42vw; } .gapsy-products__item:nth-child(n) { --card-h: 54vw; } }
 {% endstylesheet %}
@@ -84,10 +106,13 @@
     { "type": "header", "content": "Products" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "text", "id": "collection_handle", "label": "Collection handle (fallback)", "default": "best-sellers" },
-    { "type": "range", "id": "limit", "label": "Number of products", "min": 3, "max": 12, "step": 3, "default": 3 },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 2, "max": 12, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 4, "step": 1, "default": 3 },
     { "type": "text", "id": "option_name", "label": "Swatch option name", "default": "Color", "info": "Product option shown as round swatches. Each colour uses its variant image." },
     { "type": "header", "content": "Cards" },
-    { "type": "range", "id": "height_1", "label": "Card 1 photo height (px @1440)", "min": 240, "max": 700, "step": 5, "default": 435 },
+    { "type": "select", "id": "layout", "label": "Card layout", "options": [{ "value": "even", "label": "Same height, middle column lower" }, { "value": "staggered", "label": "Three heights (staggered)" }], "default": "even" },
+    { "type": "checkbox", "id": "mobile_grid", "label": "Mobile: 2 × 2 grid instead of a swipe row", "default": true },
+    { "type": "range", "id": "height_1", "label": "Card photo height / card 1 (px @1440)", "min": 240, "max": 700, "step": 5, "default": 435 },
     { "type": "range", "id": "height_2", "label": "Card 2 photo height (px @1440)", "min": 240, "max": 700, "step": 5, "default": 320 },
     { "type": "range", "id": "height_3", "label": "Card 3 photo height (px @1440)", "min": 240, "max": 700, "step": 5, "default": 490 },
     { "type": "color", "id": "card_background", "label": "Card background", "default": "#e8e8e8" },

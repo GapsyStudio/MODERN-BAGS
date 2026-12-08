@@ -1,54 +1,45 @@
 // @ts-nocheck
 /*
-  Gapsy · page transition — stripes cover on leave, uncover on arrival.
-  Markup: snippets/gapsy-transition.liquid. The "covered on arrival" state is set before first paint by
-  the inline script in layout/theme.liquid (class .gapsy-pt-in on <html>).
-  Skips: other domains, new tabs/modifier keys, #anchors, downloads, cart/checkout forms, JS links.
+  Gapsy · page transition — a short cross-fade, no render delay.
+  Leave: the page fades out in 150 ms, then the browser navigates.
+  Arrive: the content is visible at once; .gapsy-pt-in (set before first paint by the inline
+  script in layout/theme.liquid) plays a 250 ms fade + 12px rise in CSS (assets/gapsy.css).
+  Skips: other domains, new tabs/modifier keys, #anchors, downloads, cart/checkout forms, JS links,
+  product cards (they use the photo morph, snippets/gapsy-view-transition.liquid).
+  On/off: Theme settings → Modern Bags · Motion → "Page transition". Off for reduced motion.
 */
 (() => {
-  const el = document.querySelector('[data-gapsy-pt]');
-  if (!el || !window.gsap) return;
   const html = document.documentElement;
-  const stripes = el.querySelectorAll('.gapsy-pt__stripe');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'gapsy-pt';
   const store = (v) => { try { v ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} };
 
-  const reveal = () => {
-    if (!html.classList.contains('gapsy-pt-in')) return;
-    gsap.set(stripes, { clipPath: 'inset(0% 0% 0% 0%)' });
-    html.classList.remove('gapsy-pt-in');
-    gsap.to(stripes, {
-      clipPath: 'inset(0% 0% 0% 100%)', duration: 0.7, ease: 'power3.inOut', stagger: 0.06, delay: 0.05,
-      onComplete: () => gsap.set(stripes, { clearProps: 'clipPath' }),
-    });
-    store(false);
-  };
-  if (document.readyState === 'complete') reveal(); else window.addEventListener('load', reveal, { once: true });
-  setTimeout(reveal, 1200); // do not wait for slow images
+  // The arrival fade is pure CSS; clear the flag so a reload does not replay it.
+  store(false);
+  setTimeout(() => html.classList.remove('gapsy-pt-in'), 400);
 
-  // Back/forward cache: never come back to a covered page.
+  // Back/forward cache: never come back to a faded-out page.
   window.addEventListener('pageshow', (e) => {
     document.querySelectorAll('.gapsy-card__image').forEach((i) => (i.style.viewTransitionName = ''));
-    if (e.persisted) { html.classList.remove('gapsy-pt-in', 'gapsy-pt-out'); gsap.set(stripes, { clearProps: 'clipPath' }); store(false); }
+    if (e.persisted) { html.classList.remove('gapsy-pt-in', 'gapsy-pt-out'); store(false); }
   });
 
-  if (reduce) return;
+  const on = document.querySelector('[data-gapsy-pt]');
+  if (!on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]');
     if (!a || a.target === '_blank' || a.hasAttribute('download') || a.dataset.noTransition !== undefined) return;
     if (a.hasAttribute('data-cart-open') && window.Gapsy && Gapsy.cart) return; // opens the bag drawer instead
-    // Product card → product page: let the browser morph the photo (View Transitions) instead of stripes.
+    // Product card → product page: the browser morphs the photo (View Transitions).
     const card = a.closest('[data-product-card]');
-    const morph = card && 'onpagereveal' in window && document.querySelector('[data-gapsy-pt]') !== null;
-    if (morph && !reduce) {
+    if (card && 'onpagereveal' in window) {
       const img = card.querySelector('.gapsy-card__image');
       if (img) {
         document.querySelectorAll('.gapsy-card__image').forEach((i) => (i.style.viewTransitionName = ''));
         img.style.viewTransitionName = 'gapsy-product';
         try { sessionStorage.setItem('gapsy-vt', '1'); } catch (err) {}
-        return; // normal navigation; the browser does the morph
+        return;
       }
     }
     const url = new URL(a.href, location.href);
@@ -58,9 +49,6 @@
     e.preventDefault();
     html.classList.add('gapsy-pt-out');
     store(true);
-    gsap.fromTo(stripes, { clipPath: 'inset(0% 100% 0% 0%)' }, {
-      clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'power3.inOut', stagger: 0.05,
-      onComplete: () => { location.href = url.href; },
-    });
+    setTimeout(() => { location.href = url.href; }, 150);
   });
 })();

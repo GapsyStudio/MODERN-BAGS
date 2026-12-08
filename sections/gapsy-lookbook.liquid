@@ -29,11 +29,11 @@
           assign b = block.settings
           assign p = b.product
           assign link = b.link | default: p.url
-          assign caption = b.caption | default: p.title
+          assign title = p.title | default: b.caption
         -%}
         <figure class="gapsy-lookbook__look gapsy-lookbook__look--{{ b.size }}" style="--lb-y: {{ b.offset }}%;" data-lookbook-look {{ block.shopify_attributes }}>
           <span class="gapsy-lookbook__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-          {%- if link != blank -%}<a href="{{ link }}" class="gapsy-lookbook__frame" data-cursor="{{ s.cursor_label | escape }}">{%- else -%}<div class="gapsy-lookbook__frame">{%- endif -%}
+          {%- if link != blank -%}<a href="{{ link }}" class="gapsy-lookbook__frame" aria-label="{{ s.shop_label | append: ': ' | append: title | escape }}">{%- else -%}<div class="gapsy-lookbook__frame">{%- endif -%}
             <span class="gapsy-lookbook__img" data-lookbook-img>
               {%- liquid
                 assign lb_loading = 'lazy'
@@ -41,12 +41,14 @@
                   assign lb_loading = 'eager'
                 endif
               -%}
-              {%- render 'gapsy-image', image: b.image, sizes: '(min-width: 992px) 34vw, 78vw', alt: caption, loading: lb_loading -%}
+              {%- render 'gapsy-image', image: b.image, sizes: '(min-width: 992px) 34vw, 78vw', alt: title, loading: lb_loading -%}
             </span>
+            {%- if b.caption != blank and p != blank -%}<span class="gapsy-lookbook__tag" aria-hidden="true">{{ b.caption }}</span>{%- endif -%}
+            {%- if link != blank and s.shop_label != blank -%}<span class="gapsy-lookbook__shop" aria-hidden="true">{{ s.shop_label }} <span>→</span></span>{%- endif -%}
           {%- if link != blank -%}</a>{%- else -%}</div>{%- endif -%}
-          {%- if caption != blank -%}
+          {%- if title != blank -%}
             <figcaption class="gapsy-lookbook__cap">
-              <span class="gapsy-lookbook__cap-title">{{ caption }}</span>
+              <span class="gapsy-lookbook__cap-title">{{ title }}</span>
               {%- if p != blank -%}<span class="gapsy-lookbook__cap-price">{{ p.price | money }}</span>{%- endif -%}
             </figcaption>
           {%- endif -%}
@@ -88,6 +90,13 @@
   .gapsy-lookbook__num { position: absolute; z-index: 1; top: -0.62em; right: -0.15em; font-family: var(--gapsy-font-display); font-size: 6rem; line-height: 1; background: var(--gapsy-text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; }
   .gapsy-lookbook__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.75rem; font-family: var(--gapsy-font-condensed); text-transform: uppercase; }
   .gapsy-lookbook__cap-title { font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
+  .gapsy-lookbook__frame { position: relative; }
+  /* look name: a small label on the photo; the product name is the caption below */
+  .gapsy-lookbook__tag { position: absolute; z-index: 1; left: 0.75rem; top: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 999px; background: rgba(0, 0, 0, 0.45); color: #fff; font-family: var(--gapsy-font-condensed); font-weight: 600; font-size: 0.9375rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; }
+  .gapsy-lookbook__shop { position: absolute; z-index: 1; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; display: flex; justify-content: space-between; padding: 0.875rem 1rem; background: rgba(255, 255, 255, 0.92); color: #000; font-family: var(--gapsy-font-display); font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0; transform: translateY(1rem); transition: opacity 0.3s cubic-bezier(.22,1,.36,1), transform 0.3s cubic-bezier(.22,1,.36,1); }
+  a.gapsy-lookbook__frame:hover .gapsy-lookbook__shop, a.gapsy-lookbook__frame:focus-visible .gapsy-lookbook__shop { opacity: 1; transform: none; }
+  a.gapsy-lookbook__frame:focus-visible { outline: 2px solid var(--gapsy-primary); outline-offset: 3px; }
+  @media (hover: none) { .gapsy-lookbook__shop { opacity: 1; transform: none; padding: 0.625rem 0.75rem; font-size: 0.875rem; } }
   .gapsy-lookbook__cap-price { font-weight: 700; font-size: 1.75rem; }
   .gapsy-lookbook__end { flex: none; display: flex; align-items: center; padding-left: 2rem; --gapsy-badge-size: 13rem; }
   .gapsy-lookbook__end .gapsy-badge { color: currentColor; }
@@ -125,14 +134,14 @@
   "tag": "div",
   "class": "gapsy-section-wrap",
   "settings": [
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<em>the</em> Lookbook" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Lookbook" },
     { "type": "range", "id": "heading_size", "label": "Heading size (px @1440)", "min": 40, "max": 200, "step": 2, "default": 110 },
     { "type": "range", "id": "em_size", "label": "Italic words size (px @1440)", "min": 20, "max": 140, "step": 2, "default": 64 },
     { "type": "range", "id": "heading_size_mobile", "label": "Heading size, mobile (px)", "min": 28, "max": 100, "step": 2, "default": 56 },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Six looks, one idea: the bag finishes the outfit. Scroll through the season." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Five looks, one idea: the bag finishes the outfit. Scroll through the season." },
+    { "type": "text", "id": "shop_label", "label": "Label on the photo (hover)", "default": "Shop the look" },
     { "type": "text", "id": "hint", "label": "Scroll hint", "default": "Scroll" },
-    { "type": "text", "id": "cursor_label", "label": "Cursor label on photos", "default": "Shop" },
-    { "type": "text", "id": "end_label", "label": "End badge text", "default": "shop the look", "info": "Empty = no badge at the end." },
+        { "type": "text", "id": "end_label", "label": "End badge text", "default": "shop the look", "info": "Empty = no badge at the end." },
     { "type": "url", "id": "end_url", "label": "End badge link" },
     { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#000000" },
@@ -147,7 +156,7 @@
         { "type": "select", "id": "size", "label": "Size", "options": [{ "value": "s", "label": "Small" }, { "value": "m", "label": "Medium" }, { "value": "l", "label": "Large" }], "default": "m" },
         { "type": "range", "id": "offset", "label": "Vertical offset (%)", "min": -30, "max": 30, "step": 2, "default": 0 },
         { "type": "product", "id": "product", "label": "Product in this look", "info": "Adds the title, price and link." },
-        { "type": "text", "id": "caption", "label": "Caption", "info": "Empty = product title." },
+        { "type": "text", "id": "caption", "label": "Look name", "info": "Small label on the photo. With no product it becomes the caption." },
         { "type": "url", "id": "link", "label": "Custom link", "info": "Empty = product page." }
       ]
     }

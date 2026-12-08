@@ -28,7 +28,12 @@
     <script>
       document.documentElement.classList.add('gapsy-js');
       document.documentElement.dataset.gapsyWebgl = {% if settings.gapsy_webgl == false %}'false'{% else %}'true'{% endif %};
-      try { if (sessionStorage.getItem('gapsy-pt') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('gapsy-pt-in'); } catch (e) {}
+      try {
+        if (sessionStorage.getItem('gapsy-pt') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('gapsy-pt-in');
+        {%- if settings.gapsy_intro_once != false %}
+        if (sessionStorage.getItem('gapsy-intro')) document.documentElement.classList.add('gapsy-intro-seen');
+        {%- endif %}
+      } catch (e) {}
       window.GapsyConfig = { smooth: {% if settings.gapsy_smooth_scroll == false %}false{% else %}true{% endif %}, lerp: {{ settings.gapsy_smooth_lerp | default: 10 | divided_by: 100.0 | json }} };
     </script>
     {%- render 'gapsy-head' -%}

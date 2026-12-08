@@ -34,9 +34,18 @@
             "content": "<p>Wipe with a soft dry cloth. Keep away from direct sunlight and moisture. Store in the dust bag.</p>",
             "open": false
           }
+        },
+        "size": {
+          "type": "size",
+          "settings": {
+            "title": "Size",
+            "fits_title": "Fits",
+            "guide_label": "Size guide"
+          }
         }
       },
       "block_order": [
+        "size",
         "desc",
         "ship",
         "care"
@@ -46,10 +55,12 @@
     "related": {
       "type": "gapsy-products",
       "settings": {
-        "heading": "<em>you may</em> also like",
-        "collection_handle": "best-sellers",
+        "heading": "You may also like",
+        "collection_handle": "all",
         "link_label": "View all",
-        "anchor_id": ""
+        "anchor_id": "",
+        "limit": 4,
+        "columns": 4
       }
     }
   },

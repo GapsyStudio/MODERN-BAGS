@@ -101,7 +101,9 @@
         "c2",
         "c3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Bag categories"
+      }
     },
     "love": {
       "type": "gapsy-love",
@@ -228,8 +230,8 @@
             "image": "shopify://shop_images/ChatGPT_Image_17_ber._2026_r._13_10_59_1.jpg",
             "size": "s",
             "offset": -16,
-            "product": "burgundy-bow-bag",
-            "caption": "Evening wine"
+            "caption": "Evening wine",
+            "link": "/collections/statement-bags"
           }
         },
         "look3": {
@@ -238,8 +240,8 @@
             "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._22_14_52_1.png",
             "size": "m",
             "offset": 12,
-            "product": "ruby-flap-shoulder-bag",
-            "caption": "Sunset walk"
+            "caption": "Sunset walk",
+            "link": "/collections/statement-bags"
           }
         },
         "look4": {
@@ -248,8 +250,8 @@
             "image": "shopify://shop_images/image_231.jpg",
             "size": "s",
             "offset": -8,
-            "product": "pink-petal-handbag",
-            "caption": "Weekend edit"
+            "caption": "Weekend edit",
+            "link": "/collections/everyday-bags"
           }
         },
         "look5": {
@@ -258,8 +260,8 @@
             "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._16_17_54_1.png",
             "size": "m",
             "offset": 6,
-            "product": "olive-pearl-mini-bag",
-            "caption": "Soft olive"
+            "caption": "Soft olive",
+            "link": "/collections/mini-bags"
           }
         }
       },
@@ -270,7 +272,10 @@
         "look4",
         "look5"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Lookbook",
+        "text": "Five looks, one idea: the bag finishes the outfit. Scroll through the season."
+      }
     }
   },
   "order": [

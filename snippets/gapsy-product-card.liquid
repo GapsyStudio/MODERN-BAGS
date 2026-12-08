@@ -61,6 +61,7 @@
           {%- endunless -%}
         {%- endfor -%}
         <span class="gapsy-card__swatch-label" data-swatch-label aria-hidden="true">{{ current.options[opt_index] }}</span>
+        <span class="gapsy-card__swatch-count" aria-hidden="true">{{ opt_values.size }} {% if opt_values.size == 1 %}color{% else %}colors{% endif %}</span>
       </div>
     {%- endif -%}
 

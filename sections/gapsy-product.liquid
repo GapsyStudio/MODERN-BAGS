@@ -42,7 +42,9 @@
         {%- endfor -%}
       </div>
       {%- if product.media.size > 1 -%}
-        <p class="gapsy-product__counter" aria-hidden="true"><span data-product-index>1</span> / {{ product.media.size }}</p>
+        <div class="gapsy-product__dots" aria-hidden="true" data-product-dots>
+          {%- for media in product.media -%}<span class="gapsy-product__dot{% if forloop.first %} is-active{% endif %}"></span>{%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -121,6 +123,14 @@
           {%- if s.show_dynamic_checkout -%}<div class="gapsy-product__dynamic">{{ form | payment_button }}</div>{%- endif -%}
         {%- endform -%}
 
+        {%- if s.show_trust -%}
+          <ul class="gapsy-product__trust" role="list">
+            {%- if s.trust_1 != blank -%}<li>{%- render 'gapsy-icon', icon: 'truck', class: 'gapsy-product__trust-icon' -%}<span>{{ s.trust_1 }}</span></li>{%- endif -%}
+            {%- if s.trust_2 != blank -%}<li>{%- render 'gapsy-icon', icon: 'return', class: 'gapsy-product__trust-icon' -%}<span>{{ s.trust_2 }}</span></li>{%- endif -%}
+            {%- if s.trust_3 != blank -%}<li>{%- render 'gapsy-icon', icon: 'clock', class: 'gapsy-product__trust-icon' -%}<span>{{ s.trust_3 }}</span></li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+
         <div class="gapsy-product__accs" data-product-fade>
           {%- for block in section.blocks -%}
             {%- case block.type -%}
@@ -138,6 +148,25 @@
                 </details>
               {%- when 'text' -%}
                 <div class="gapsy-product__text gapsy-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- when 'size' -%}
+                {%- liquid
+                  assign dims = product.metafields.custom.dimensions.value | default: block.settings.dimensions
+                  assign fits = product.metafields.custom.fits.value | default: block.settings.fits
+                -%}
+                {%- if dims != blank or fits != blank -%}
+                  <div class="gapsy-product__size" {{ block.shopify_attributes }}>
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 240 | image_tag: class: 'gapsy-product__size-img', alt: '', loading: 'lazy' }}
+                    {%- endif -%}
+                    <dl>
+                      {%- if dims != blank -%}<dt>{{ block.settings.title }}</dt><dd>{{ dims }}</dd>{%- endif -%}
+                      {%- if fits != blank -%}<dt>{{ block.settings.fits_title }}</dt><dd>{{ fits }}</dd>{%- endif -%}
+                    </dl>
+                    {%- if block.settings.guide_label != blank -%}
+                      <a href="{{ block.settings.guide_link | default: '/pages/size-guide' }}" class="gapsy-product__size-link">{{ block.settings.guide_label }}</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
             {%- endcase -%}
           {%- endfor -%}
         </div>
@@ -179,7 +208,9 @@
   }
   .gapsy-product__slide video, .gapsy-product__slide iframe { width: 100%; height: 100%; object-fit: cover; }
   .gapsy-product__counter { display: none; }
-  .gapsy-product__sticky { position: sticky; top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  /* the info column stretches to the gallery height, so its inner block can stick (top under the header) */
+  .gapsy-product__info { align-self: stretch; }
+  .gapsy-product__sticky { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.5rem; }
   .gapsy-product__title { margin: 0.25rem 0 0; font-family: var(--gapsy-font-display); font-weight: 400; font-size: 5.5rem; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; }
   .gapsy-product__price { display: flex; align-items: baseline; gap: 1rem; font-family: var(--gapsy-font-condensed); font-weight: 700; font-size: 3rem; line-height: 1; }
   .gapsy-product__compare { font-weight: 500; font-size: 0.6em; opacity: 0.5; }
@@ -202,6 +233,17 @@
   .gapsy-product__add { flex: 1; }
   .gapsy-product__error { color: var(--gapsy-primary); font-size: 0.9375rem; }
   .gapsy-product__accs { margin-top: 1rem; }
+  .gapsy-product__trust { display: grid; gap: 0.625rem; margin: -0.25rem 0 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.3; }
+  .gapsy-product__trust li { display: flex; align-items: center; gap: 0.625rem; }
+  .gapsy-product__trust-icon { flex: none; width: 1.125rem; height: 1.125rem; }
+  .gapsy-product__size { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 1rem; padding: 1.25rem; background: var(--media-bg, #e8e8e8); }
+  .gapsy-product__size-img { grid-row: span 2; width: 4.5rem; height: auto; }
+  .gapsy-product__size:not(:has(img)) { grid-template-columns: 1fr; }
+  .gapsy-product__size dl { display: grid; grid-template-columns: auto 1fr; gap: 0.375rem 1rem; margin: 0; }
+  .gapsy-product__size dt { font-family: var(--gapsy-font-condensed); font-weight: 600; font-size: 1.125rem; text-transform: uppercase; }
+  .gapsy-product__size dd { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .gapsy-product__size-link { justify-self: start; font-size: 0.9375rem; text-decoration: underline; color: inherit; }
+  .gapsy-product__dots { display: none; }
   .gapsy-product .gapsy-toast { position: fixed; }
   .gapsy-product__bar { display: none; }
   @media (max-width: 991px) {
@@ -218,13 +260,19 @@
     .gapsy-product__media { margin-inline: calc(-1 * var(--gapsy-gutter)); }
     .gapsy-product__track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .gapsy-product__track::-webkit-scrollbar { display: none; }
-    .gapsy-product__slide { flex: 0 0 100%; height: auto; aspect-ratio: 1; scroll-snap-align: start; }
+    .gapsy-product__slide { flex: 0 0 100%; height: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+    .gapsy-product__dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
+    .gapsy-product__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.2); transition: background 0.3s, transform 0.3s; }
+    .gapsy-product__dot.is-active { background: var(--gapsy-black); transform: scale(1.3); }
     .gapsy-product__img { padding: 1.5rem; }
     .gapsy-product__counter { display: block; position: absolute; right: var(--gapsy-gutter); bottom: 1rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--gapsy-white); font-family: var(--gapsy-font-condensed); font-weight: 600; font-size: 1.125rem; }
     .gapsy-product__sticky { position: static; gap: 1.25rem; }
     .gapsy-product__title { font-size: 3.25rem; }
     .gapsy-product__price { font-size: 2.25rem; }
     .gapsy-product__swatch { width: 3.25rem; height: 3.25rem; }
+    /* one line: compact stepper + a button that never wraps */
+    .gapsy-product__buy .gapsy-qty { flex: none; width: 6rem; }
+    .gapsy-product__add { min-width: 0; white-space: nowrap; padding-inline: 1.25rem; }
   }
 {% endstylesheet %}
 
@@ -244,6 +292,11 @@
     { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add to cart bar on mobile", "default": true },
     { "type": "checkbox", "id": "show_tax_note", "label": "Show note under price", "default": true },
     { "type": "text", "id": "tax_note", "label": "Note under price", "default": "Taxes included. Shipping calculated at checkout." },
+    { "type": "header", "content": "Under the button" },
+    { "type": "checkbox", "id": "show_trust", "label": "Show delivery & returns lines", "default": true },
+    { "type": "text", "id": "trust_1", "label": "Line 1 (truck icon)", "default": "Free shipping from $150" },
+    { "type": "text", "id": "trust_2", "label": "Line 2 (return icon)", "default": "30-day returns" },
+    { "type": "text", "id": "trust_3", "label": "Line 3 (clock icon)", "default": "Ships in 1–2 business days" },
     { "type": "text", "id": "added_text", "label": "Toast: added text", "default": "Added to your cart" },
     { "type": "text", "id": "view_cart_label", "label": "Toast: link label", "default": "View cart" },
     { "type": "color", "id": "media_background", "label": "Photo background", "default": "#e8e8e8" },
@@ -267,6 +320,21 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Shipping & returns" },
         { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Free shipping on orders over $150. Easy returns within 30 days.</p>" },
         { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size & fit",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shows the product metafields custom.dimensions and custom.fits. The texts below are used when a product has no metafields." },
+        { "type": "text", "id": "title", "label": "Size label", "default": "Size" },
+        { "type": "text", "id": "dimensions", "label": "Size (fallback)" },
+        { "type": "text", "id": "fits_title", "label": "Fits label", "default": "Fits" },
+        { "type": "text", "id": "fits", "label": "Fits (fallback)" },
+        { "type": "image_picker", "id": "image", "label": "Silhouette image (optional)" },
+        { "type": "text", "id": "guide_label", "label": "Size guide link label", "default": "Size guide" },
+        { "type": "url", "id": "guide_link", "label": "Size guide link", "info": "Empty = /pages/size-guide" }
       ]
     },
     {

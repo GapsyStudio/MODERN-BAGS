@@ -25,12 +25,16 @@
     q('[data-hero-line]').forEach((line) => chars.push(...Gapsy.split(line, 'chars')));
     const prefix = el.querySelector('[data-hero-prefix]');
 
-    if (reduce || !el.hasAttribute('data-gapsy-intro')) {
+    const seen = document.documentElement.classList.contains('gapsy-intro-seen');
+    if (reduce || seen || !el.hasAttribute('data-gapsy-intro')) {
       if (counter) counter.remove();
       show();
+      // Already seen this session: a quick settle instead of the full loader.
+      if (seen && !reduce) gsap.from([...texts, badge].filter(Boolean), { autoAlpha: 0, y: 12, duration: 0.25, ease: 'power2.out', stagger: 0.04 });
       Gapsy.introDone();
       return () => {};
     }
+    try { sessionStorage.setItem('gapsy-intro', '1'); } catch (e) {}
 
     // Start states, then reveal the elements (they were hidden by .gapsy-pre to avoid a flash).
     gsap.set(stripes, { clipPath: 'inset(50% 100% 50% 0%)' });
@@ -43,36 +47,37 @@
     if (badge) gsap.set(badge, { autoAlpha: 0, scale: 0.6, rotate: -90 });
     show();
 
+    // Full intro ≈ 1.4 s (first visit only): stripes open → H1 rises line by line → stripes close → model + photos.
     let readyDone = false;
-    const tl = gsap.timeline({ delay: 0.2, defaults: { ease: 'power3.out' } });
-    tl.to(stripes, { clipPath: 'inset(28% 0% 28% 0%)', duration: 0.9, ease: 'power3.inOut', stagger: { each: 0.07, from: 'start' } })
-      .to(badge || {}, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1, ease: 'back.out(1.6)' }, 0.45)
-      .to(chars, { yPercent: 0, duration: 0.9, stagger: 0.03 }, 0.35)
-      .to(prefix || {}, { autoAlpha: 1, x: 0, duration: 0.9 }, 0.75)
-      .call(() => { if (!readyDone) tl.pause(); }, null, 1.0) // waits here until the hero photos + fonts are ready (see below)
-      .to(stripes, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power3.inOut', stagger: { each: 0.04, from: 'center' } }, 1.05)
-      .to(model, { yPercent: 0, autoAlpha: 1, duration: 1.3, ease: 'expo.out' }, 1.35)
-      .add(() => Gapsy.introDone(), 1.5)
-      .to(photos, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', stagger: 0.12 }, 1.5)
-      .to(q('[data-hero-photo-media] > *'), { scale: 1, duration: 1.4, ease: 'expo.out', stagger: 0.12 }, 1.7)
-      .to(texts, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 }, 1.8)
+    const tl = gsap.timeline({ delay: 0.05, defaults: { ease: 'power3.out' } });
+    tl.to(stripes, { clipPath: 'inset(28% 0% 28% 0%)', duration: 0.6, ease: 'power3.inOut', stagger: { each: 0.05, from: 'start' } })
+      .to(badge || {}, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.3)
+      .to(chars, { yPercent: 0, duration: 0.7, stagger: 0.015, ease: 'expo.out' }, 0.2)
+      .to(prefix || {}, { autoAlpha: 1, x: 0, duration: 0.6 }, 0.4)
+      .call(() => { if (!readyDone) tl.pause(); }, null, 0.7) // waits here until the hero photos + fonts are ready (max 1.2 s)
+      .to(stripes, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut', stagger: { each: 0.03, from: 'center' } }, 0.72)
+      .to(model, { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out' }, 0.9)
+      .add(() => Gapsy.introDone(), 1.0)
+      .to(photos, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut', stagger: 0.1 }, 0.95)
+      .to(q('[data-hero-photo-media] > *'), { scale: 1, duration: 1, ease: 'expo.out', stagger: 0.1 }, 1.05)
+      .to(texts, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06 }, 1.1)
       .add(() => gsap.set([...stripes, ...photos], { clearProps: 'clipPath' }));
 
     // Loader: count up while the hero images and fonts load (max 3 s), then continue the intro.
     const imgs = q('img').filter((i) => i.loading !== 'lazy');
     const loaded = Promise.all(imgs.map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))));
-    const ready = Promise.race([Promise.all([loaded, document.fonts ? document.fonts.ready : Promise.resolve()]), new Promise((r) => setTimeout(r, 3000))]);
+    const ready = Promise.race([Promise.all([loaded, document.fonts ? document.fonts.ready : Promise.resolve()]), new Promise((r) => setTimeout(r, 1200))]);
     const count = { v: 0 };
     const paint = () => {
       if (countEl) countEl.textContent = String(Math.round(count.v)).padStart(3, '0');
       if (barEl) barEl.style.transform = `scaleX(${count.v / 100})`;
     };
-    const pre1 = gsap.to(count, { v: 86, duration: 1.1, ease: 'power2.out', onUpdate: paint, delay: 0.2 });
+    const pre1 = gsap.to(count, { v: 86, duration: 0.6, ease: 'power2.out', onUpdate: paint });
     let finished = false;
     Promise.all([ready, new Promise((r) => pre1.eventCallback('onComplete', r))]).then(() => {
       if (finished) return;
-      gsap.to(count, { v: 100, duration: 0.3, ease: 'power1.in', onUpdate: paint, onComplete: () => {
-        if (counter) gsap.to(counter, { autoAlpha: 0, y: -12, duration: 0.45, ease: 'power3.in', delay: 0.1 });
+      gsap.to(count, { v: 100, duration: 0.15, ease: 'power1.in', onUpdate: paint, onComplete: () => {
+        if (counter) gsap.to(counter, { autoAlpha: 0, y: -8, duration: 0.25, ease: 'power3.in' });
         readyDone = true;
         if (tl.paused()) tl.resume();
       } });

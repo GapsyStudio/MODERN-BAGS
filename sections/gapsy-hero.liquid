@@ -19,8 +19,8 @@
   {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
   style="--hero-from: {{ s.gradient_from }}; --hero-to: {{ s.gradient_to }}; --hero-h: {{ s.heading_size | divided_by: 16.0 }}rem; --hero-em: {{ s.prefix_size | divided_by: 16.0 }}rem; --hero-text: {{ s.text_color }}; --gapsy-badge-speed: {{ s.badge_speed }}s;"
 >
-  <h1 class="gapsy-hero__title{% if s.intro_animation %} gapsy-pre{% endif %}" data-hero-title>
-    {%- if s.heading_prefix != blank -%}<em class="gapsy-hero__prefix" data-hero-prefix>{{ s.heading_prefix }}</em>{%- endif -%}
+  <h1 class="gapsy-hero__title{% if s.intro_animation %} gapsy-pre{% endif %}" data-hero-title aria-label="{{ s.heading_prefix | append: ' ' | append: s.heading_line_1 | append: ' ' | append: s.heading_line_2 | strip | escape }}">
+    {%- if s.heading_prefix != blank -%}<em class="gapsy-hero__prefix" data-hero-prefix aria-hidden="true">{{ s.heading_prefix }}</em>{%- endif -%}
     <span class="gapsy-hero__line" data-hero-line>{{ s.heading_line_1 }}</span>
     <span class="gapsy-hero__line gapsy-hero__line--2" data-hero-line>{{ s.heading_line_2 }}</span>
   </h1>
@@ -52,14 +52,14 @@
     {%- endif -%}
 
     {%- if s.show_left_image -%}
-      <a class="gapsy-hero__photo gapsy-hero__photo--left{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.left_image_link != blank %} href="{{ s.left_image_link }}"{% endif %} data-hero-photo data-speed="{{ s.left_speed }}">
+      <a class="gapsy-hero__photo gapsy-hero__photo--left{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.left_image_link != blank %} href="{{ s.left_image_link }}" aria-label="{{ s.left_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.left_speed }}">
         <span class="gapsy-media gapsy-hero__photo-media" data-hero-photo-media>
           {%- render 'gapsy-image', image: s.left_image, sizes: '(min-width: 992px) 14vw, 30vw', loading: 'eager' -%}
         </span>
       </a>
     {%- endif -%}
     {%- if s.show_right_image -%}
-      <a class="gapsy-hero__photo gapsy-hero__photo--right{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.right_image_link != blank %} href="{{ s.right_image_link }}"{% endif %} data-hero-photo data-speed="{{ s.right_speed }}">
+      <a class="gapsy-hero__photo gapsy-hero__photo--right{% if s.intro_animation %} gapsy-pre{% endif %}"{% if s.right_image_link != blank %} href="{{ s.right_image_link }}" aria-label="{{ s.right_image_label | default: 'Shop the collection' | escape }}"{% endif %} data-hero-photo data-speed="{{ s.right_speed }}">
         <span class="gapsy-media gapsy-hero__photo-media" data-hero-photo-media>
           {%- render 'gapsy-image', image: s.right_image, sizes: '(min-width: 992px) 20vw, 34vw', loading: 'eager' -%}
         </span>
@@ -82,6 +82,17 @@
       </div>
     {%- endif -%}
   </div>
+
+  {%- if s.button_label != blank or s.link_label != blank -%}
+    <div class="gapsy-hero__cta{% if s.intro_animation %} gapsy-pre{% endif %}" data-hero-text>
+      {%- if s.button_label != blank -%}
+        <a href="{{ s.button_link | default: routes.all_products_collection_url }}" class="gapsy-btn gapsy-hero__btn">{{ s.button_label }}</a>
+      {%- endif -%}
+      {%- if s.link_label != blank -%}
+        <a href="{{ s.link_url | default: '#lookbook' }}" class="gapsy-hero__link">{{ s.link_label }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% stylesheet %}
@@ -124,6 +135,14 @@
   .gapsy-hero__loader-bar i { position: absolute; inset: 0; background: var(--gapsy-gradient); transform: scaleX(0); transform-origin: left; }
   .gapsy-hero__loader-num { min-width: 2.2em; font-variant-numeric: tabular-nums; text-align: right; }
   .gapsy-hero__badge { position: absolute; z-index: 3; left: 73.125rem; top: 31rem; --gapsy-badge-size: 13.125rem; }
+  .gapsy-hero__loader { top: auto; bottom: 1.5rem; }
+  /* main call to action: under the bottom-left text on desktop, in the flow under the photo on mobile */
+  .gapsy-hero__cta { position: absolute; z-index: 3; left: 3.5625rem; top: calc(var(--hero-stage-top) + 41.25rem); display: flex; align-items: center; gap: 1.75rem; }
+  .gapsy-section .gapsy-hero__btn { min-height: 3.25rem; padding: 0 1.75rem; font-family: var(--gapsy-font-display); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; }
+  .gapsy-hero__link { position: relative; font-family: var(--gapsy-font-display); font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hero-text); text-decoration: none; }
+  .gapsy-hero__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.2em; height: 1px; background: currentColor; transform-origin: right; transition: transform 0.5s var(--gapsy-ease); }
+  @media (hover: hover) { .gapsy-hero__link:hover::after { transform: scaleX(0); } }
+  .gapsy-hero__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
   @media (max-width: 991px) {
     .gapsy-hero { height: auto; padding-top: 1.5rem; }
@@ -138,8 +157,12 @@
     .gapsy-hero__text--bottom { left: var(--gapsy-gutter); top: auto; bottom: 5vw; width: 34vw; font-size: 3.6vw; }
     .gapsy-hero__photo--left { left: var(--gapsy-gutter); top: 30vw; width: 27vw; height: 32vw; }
     .gapsy-hero__photo--right { left: var(--gapsy-gutter); right: auto; top: 66vw; width: 27vw; height: 32vw; }
-    .gapsy-hero__badge { left: auto; right: var(--gapsy-gutter); top: auto; bottom: 5vw; --gapsy-badge-size: 24vw; }
-    .gapsy-hero__loader { top: -8vw; font-size: 0.9375rem; gap: 0.75rem; }
+    /* small decorative badge in the free top-right corner, away from the bag */
+    .gapsy-hero__badge { left: auto; right: var(--gapsy-gutter); top: 3vw; bottom: auto; --gapsy-badge-size: 4.5rem; }
+    .gapsy-hero__loader { bottom: 1rem; font-size: 0.9375rem; gap: 0.75rem; }
+    .gapsy-hero__cta { position: relative; left: auto; top: auto; justify-content: space-between; gap: 1rem; padding: 1.25rem var(--gapsy-gutter) 0; }
+    .gapsy-hero__cta .gapsy-hero__btn { flex: 1; }
+    .gapsy-hero__link { color: var(--gapsy-black); }
     .gapsy-hero__loader-bar { width: 6rem; }
   }
   @media (min-width: 768px) and (max-width: 991px) {
@@ -149,7 +172,8 @@
     .gapsy-hero__photo--left { width: 18vw; height: 22vw; top: 22vw; }
     .gapsy-hero__photo--right { width: 18vw; height: 22vw; top: 46vw; }
     .gapsy-hero__text--top, .gapsy-hero__text--bottom { font-size: 3.2vw; }
-    .gapsy-hero__badge { --gapsy-badge-size: 18vw; }
+    .gapsy-hero__badge { --gapsy-badge-size: 6rem; }
+    .gapsy-hero__cta .gapsy-hero__btn { flex: none; }
   }
 {% endstylesheet %}
 
@@ -161,7 +185,7 @@
   "settings": [
     { "type": "header", "content": "Heading" },
     { "type": "text", "id": "heading_prefix", "label": "Italic word before the heading", "default": "the" },
-    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "The style you" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Style you" },
     { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "carry daily" },
     { "type": "range", "id": "heading_size", "label": "Heading size (px @1440)", "min": 60, "max": 200, "step": 2, "default": 142 },
     { "type": "range", "id": "prefix_size", "label": "Italic word size (px @1440)", "min": 30, "max": 140, "step": 2, "default": 82 },
@@ -174,21 +198,28 @@
     { "type": "checkbox", "id": "show_left_image", "label": "Show left photo", "default": true },
     { "type": "image_picker", "id": "left_image", "label": "Left photo" },
     { "type": "url", "id": "left_image_link", "label": "Left photo link" },
+    { "type": "text", "id": "left_image_label", "label": "Left photo link name (screen readers)", "default": "Shop everyday bags" },
     { "type": "checkbox", "id": "show_right_image", "label": "Show right photo", "default": true },
     { "type": "image_picker", "id": "right_image", "label": "Right photo" },
     { "type": "url", "id": "right_image_link", "label": "Right photo link" },
+    { "type": "text", "id": "right_image_label", "label": "Right photo link name (screen readers)", "default": "Shop statement bags" },
     { "type": "header", "content": "Background" },
     { "type": "color", "id": "gradient_from", "label": "Gradient, left", "default": "#e3262b" },
     { "type": "color", "id": "gradient_to", "label": "Gradient, right", "default": "#ffb562" },
     { "type": "image_picker", "id": "background_image", "label": "Background image (instead of gradient)" },
     { "type": "range", "id": "stripes", "label": "Loader stripes", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bags" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = all products." },
+    { "type": "text", "id": "link_label", "label": "Second link label", "default": "Lookbook" },
+    { "type": "url", "id": "link_url", "label": "Second link", "info": "Empty = the Lookbook section on this page (#lookbook)." },
     { "type": "header", "content": "Badge" },
     { "type": "text", "id": "badge_text", "label": "Rotating badge text", "default": "choose a bag", "info": "Leave empty to hide the badge." },
     { "type": "url", "id": "badge_url", "label": "Badge link" },
     { "type": "range", "id": "badge_speed", "label": "Badge rotation (seconds per turn)", "min": 4, "max": 40, "step": 1, "default": 14 },
     { "type": "header", "content": "Animation" },
     { "type": "checkbox", "id": "intro_animation", "label": "Loader + intro animation", "default": true },
-    { "type": "checkbox", "id": "show_counter", "label": "Loading indicator", "info": "Label + thin progress line + 000–100. The intro waits for the hero photos and fonts (max 3 s).", "default": true },
+    { "type": "checkbox", "id": "show_counter", "label": "Loading indicator", "info": "Label + thin progress line + 000–100. The intro waits for the hero photos and fonts (max 1.2 s).", "default": true },
     { "type": "text", "id": "loader_label", "label": "Loading label", "default": "Loading" },
     { "type": "checkbox", "id": "parallax", "label": "Parallax on scroll", "default": true },
     { "type": "range", "id": "left_speed", "label": "Left photo parallax", "min": -100, "max": 100, "step": 5, "default": 40 },

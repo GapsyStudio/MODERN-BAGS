@@ -106,14 +106,20 @@
         }
       });
     };
-    // Screen readers get the plain text once; the split spans are hidden from them.
+    // Screen readers get the plain text once (aria-label on the element); the split spans are hidden.
+    // No second copy of the text in the DOM, so crawlers and "copy text" see it once too.
     const label = el.textContent.trim().replace(/\s+/g, ' ');
+    const host = el.closest('h1, h2, h3, h4, h5, h6, a, button');
     walk(el);
-    const sr = document.createElement('span');
-    sr.className = 'gapsy-visually-hidden';
-    sr.textContent = label;
     [...el.childNodes].forEach((n) => n.nodeType === 1 && n.setAttribute('aria-hidden', 'true'));
-    el.appendChild(sr);
+    if (host === el) {
+      if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
+    } else if (!(host && host.hasAttribute('aria-label'))) {
+      const sr = document.createElement('span'); // plain elements (p, span): a hidden copy for screen readers
+      sr.className = 'gapsy-visually-hidden';
+      sr.textContent = label;
+      el.appendChild(sr);
+    }
     return out;
   }
 

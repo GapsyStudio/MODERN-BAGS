@@ -5,7 +5,8 @@
 
 /* ---------- Page head ---------- */
 .gapsy-crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--gapsy-font-condensed); font-weight: 500; font-size: 1.25rem; line-height: 1.2; text-transform: uppercase; color: var(--gapsy-grey-80); }
-.gapsy-crumbs a { transition: color 0.3s; }
+.gapsy-crumbs { align-items: center; }
+.gapsy-crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; transition: color 0.3s; } /* 44px tap target */
 .gapsy-crumbs a:hover { color: var(--gapsy-primary); }
 .gapsy-crumbs span[aria-hidden] { opacity: 0.4; }
 
