@@ -20,13 +20,13 @@
         "text_top": "Discover bags that complete your look and fit effortlessly into your everyday life",
         "text_bottom": "Premium materials\nthat feel right",
         "text_color": "#ffffff",
-        "model_image": "shopify://shop_images/agent-photo-edit-3ba0ae66-8a16-49fe-a678-af1c7b719739.png",
+        "model_image": "shopify://shop_images/look-city-red-crimson-croc-tote.png",
         "show_left_image": true,
-        "left_image": "shopify://shop_images/AaJWkVBiWdfpfeiBamoqJA-AaJWkVBi3bOAMWB-vwe1ew.png",
+        "left_image": "shopify://shop_images/hero-still-olive-pearl-mini-bag.png",
         "left_image_link": "",
         "left_image_label": "Shop everyday bags",
         "show_right_image": true,
-        "right_image": "shopify://shop_images/AaJWkR0s1xWDpfyfK4i0sA-AaJWkR0scbhZSw5GpD6kRw.png",
+        "right_image": "shopify://shop_images/look-weekend-edit-pink-petal-handbag.png",
         "right_image_link": "",
         "right_image_label": "Shop statement bags",
         "gradient_from": "#e3262b",
@@ -73,7 +73,7 @@
             "title": "Quality materials",
             "text": "premium materials for durability and beauty",
             "show_image": true,
-            "image": "shopify://shop_images/AaJWkRrjz84jFJB0bCQqaA-AaJWkRrjvYP19cWQ8qTczQ.png",
+            "image": "shopify://shop_images/look-evening-wine-burgundy-bow-bag.png",
             "image_position": "above",
             "image_width": 164,
             "image_height": 246,
@@ -125,7 +125,7 @@
             "collection": "",
             "collection_handle": "everyday-bags",
             "title": "Everyday bags",
-            "image": "shopify://shop_images/agent-photo-edit-0460cad5-f4d0-4e72-8c02-7014672f6daa.png",
+            "image": "shopify://shop_images/look-soft-olive-olive-pearl-mini-bag.png",
             "image_offset": 0,
             "image_scale": 100,
             "link": ""
@@ -137,7 +137,7 @@
             "collection": "",
             "collection_handle": "statement-bags",
             "title": "Statement bags",
-            "image": "shopify://shop_images/agent-photo-edit-35491c59-64ff-4fa9-8b46-860988c7b3ef.png",
+            "image": "shopify://shop_images/category-statement-ruby-flap-bag.png",
             "image_offset": 0,
             "image_scale": 100,
             "link": ""
@@ -149,7 +149,7 @@
             "collection": "",
             "collection_handle": "mini-bags",
             "title": "Mini bags",
-            "image": "shopify://shop_images/agent-photo-edit-5538d31a-7922-4b9d-b278-d8312b0dc114.png",
+            "image": "shopify://shop_images/category-mini-noir-chain-mini-bag.png",
             "image_offset": 0,
             "image_scale": 100,
             "link": ""
@@ -244,7 +244,7 @@
         "look1": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/agent-photo-edit-3ba0ae66-8a16-49fe-a678-af1c7b719739.png",
+            "image": "shopify://shop_images/look-city-red-crimson-croc-tote.png",
             "size": "l",
             "offset": 0,
             "product": "crimson-croc-tote",
@@ -255,45 +255,45 @@
         "look2": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/AaJWkRrjz84jFJB0bCQqaA-AaJWkRrjvYP19cWQ8qTczQ.png",
+            "image": "shopify://shop_images/look-evening-wine-burgundy-bow-bag.png",
             "size": "s",
             "offset": -16,
-            "product": "",
+            "product": "burgundy-bow-bag",
             "caption": "Evening wine",
-            "link": "/collections/statement-bags"
+            "link": ""
           }
         },
         "look3": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/agent-photo-edit-3499084e-97d9-4408-b8f9-56ba89c97581.png",
+            "image": "shopify://shop_images/look-sunset-walk-ruby-flap-bag.png",
             "size": "m",
             "offset": 12,
-            "product": "",
+            "product": "ruby-flap-shoulder-bag",
             "caption": "Sunset walk",
-            "link": "/collections/statement-bags"
+            "link": ""
           }
         },
         "look4": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/AaJWkR0s1xWDpfyfK4i0sA-AaJWkR0scbhZSw5GpD6kRw.png",
+            "image": "shopify://shop_images/look-weekend-edit-pink-petal-handbag.png",
             "size": "s",
             "offset": -8,
-            "product": "",
+            "product": "pink-petal-handbag",
             "caption": "Weekend edit",
-            "link": "/collections/everyday-bags"
+            "link": ""
           }
         },
         "look5": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/agent-photo-edit-0460cad5-f4d0-4e72-8c02-7014672f6daa.png",
+            "image": "shopify://shop_images/look-soft-olive-olive-pearl-mini-bag.png",
             "size": "m",
             "offset": 6,
-            "product": "",
+            "product": "olive-pearl-mini-bag",
             "caption": "Soft olive",
-            "link": "/collections/mini-bags"
+            "link": ""
           }
         }
       },
@@ -417,7 +417,7 @@
         "note_1": "Choose the style that matches your vibe",
         "note_2": "A perfect bag can change your whole look",
         "note_3": "Make your look stand out with the right bag",
-        "model_image": "shopify://shop_images/agent-photo-edit-3499084e-97d9-4408-b8f9-56ba89c97581.png",
+        "model_image": "shopify://shop_images/look-sunset-walk-ruby-flap-bag.png",
         "square_image": "shopify://shop_images/ChatGPT_Image_17_ber._2026_r._14_19_18_1.jpg",
         "gradient_from": "#e3262b",
         "gradient_to": "#ffb562",
