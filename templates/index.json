@@ -12,9 +12,9 @@
     "hero": {
       "type": "gapsy-hero",
       "settings": {
-        "model_image": "shopify://shop_images/ChatGPT_Image_18_ber._2026_r._19_21_31_1.png",
-        "left_image": "shopify://shop_images/zavantazhennya_1.jpg",
-        "right_image": "shopify://shop_images/image_231.jpg",
+        "model_image": "shopify://shop_images/look-city-red-crimson-croc-tote.png",
+        "left_image": "shopify://shop_images/hero-still-olive-pearl-mini-bag.png",
+        "right_image": "shopify://shop_images/look-weekend-edit-pink-petal-handbag.png",
         "text_bottom": "Premium materials\nthat feel right"
       }
     },
@@ -44,7 +44,7 @@
             "image_height": 246,
             "offset": 0,
             "parallax": -40,
-            "image": "shopify://shop_images/ChatGPT_Image_17_ber._2026_r._13_10_59_1.jpg"
+            "image": "shopify://shop_images/look-evening-wine-burgundy-bow-bag.png"
           }
         },
         "f3": {
@@ -76,7 +76,7 @@
           "settings": {
             "collection_handle": "everyday-bags",
             "title": "Everyday bags",
-            "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._16_17_54_1.png"
+            "image": "shopify://shop_images/look-evening-wine-burgundy-bow-bag.png"
           }
         },
         "c2": {
@@ -84,7 +84,7 @@
           "settings": {
             "collection_handle": "statement-bags",
             "title": "Statement bags",
-            "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._16_22_17_1.png"
+            "image": "shopify://shop_images/category-statement-ruby-flap-bag.png"
           }
         },
         "c3": {
@@ -92,7 +92,7 @@
           "settings": {
             "collection_handle": "mini-bags",
             "title": "Mini bags",
-            "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._16_43_23_1.png"
+            "image": "shopify://shop_images/category-mini-noir-chain-mini-bag.png"
           }
         }
       },
@@ -159,7 +159,7 @@
     "trendy": {
       "type": "gapsy-trendy",
       "settings": {
-        "model_image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._22_14_52_1.png",
+        "model_image": "shopify://shop_images/look-sunset-walk-ruby-flap-bag.png",
         "square_image": "shopify://shop_images/ChatGPT_Image_17_ber._2026_r._14_19_18_1.jpg"
       }
     },
@@ -217,7 +217,7 @@
         "look1": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_18_ber._2026_r._19_21_31_1.png",
+            "image": "shopify://shop_images/look-city-red-crimson-croc-tote.png",
             "size": "l",
             "offset": 0,
             "product": "crimson-croc-tote",
@@ -227,41 +227,41 @@
         "look2": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_17_ber._2026_r._13_10_59_1.jpg",
+            "image": "shopify://shop_images/look-evening-wine-burgundy-bow-bag.png",
             "size": "s",
             "offset": -16,
             "caption": "Evening wine",
-            "link": "/collections/statement-bags"
+            "product": "burgundy-bow-bag"
           }
         },
         "look3": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._22_14_52_1.png",
+            "image": "shopify://shop_images/look-sunset-walk-ruby-flap-bag.png",
             "size": "m",
             "offset": 12,
             "caption": "Sunset walk",
-            "link": "/collections/statement-bags"
+            "product": "ruby-flap-shoulder-bag"
           }
         },
         "look4": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/image_231.jpg",
+            "image": "shopify://shop_images/look-weekend-edit-pink-petal-handbag.png",
             "size": "s",
             "offset": -8,
             "caption": "Weekend edit",
-            "link": "/collections/everyday-bags"
+            "product": "pink-petal-handbag"
           }
         },
         "look5": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_16_ber._2026_r._16_17_54_1.png",
+            "image": "shopify://shop_images/look-soft-olive-olive-pearl-mini-bag.png",
             "size": "m",
             "offset": 6,
             "caption": "Soft olive",
-            "link": "/collections/mini-bags"
+            "product": "olive-pearl-mini-bag"
           }
         }
       },
