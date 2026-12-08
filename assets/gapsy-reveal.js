@@ -43,3 +43,37 @@
     });
   };
 })();
+
+/*
+  Gapsy · swipe-row progress (mobile carousels, audit #15).
+  Markup: a [data-swipe-progress] bar (with one <span>) placed as a direct child of the scroller's parent.
+  The thumb width = visible share of the row, its position follows scrollLeft. Delegated, so it also
+  works for sections re-rendered in the theme editor. Shown by CSS only where the row actually scrolls.
+*/
+(() => {
+  const barFor = (row) => row.parentElement && row.parentElement.querySelector(':scope > [data-swipe-progress]');
+  const paint = (row, bar) => {
+    const max = row.scrollWidth - row.clientWidth;
+    const share = row.scrollWidth ? row.clientWidth / row.scrollWidth : 1;
+    bar.hidden = max <= 1;
+    const thumb = bar.firstElementChild;
+    if (!thumb) return;
+    thumb.style.width = `${share * 100}%`;
+    thumb.style.transform = `translateX(${max > 0 ? (row.scrollLeft / max) * (1 / share - 1) * 100 : 0}%)`;
+  };
+  const all = () => document.querySelectorAll('[data-swipe-progress]').forEach((bar) => {
+    const row = bar.parentElement.querySelector(':scope > [data-swipe-row]');
+    if (row) paint(row, bar);
+  });
+  document.addEventListener('scroll', (e) => {
+    const row = e.target;
+    if (!(row instanceof Element) || !row.hasAttribute('data-swipe-row')) return;
+    const bar = barFor(row);
+    if (bar) paint(row, bar);
+  }, { capture: true, passive: true });
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(all, 150); });
+  document.addEventListener('shopify:section:load', all);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  window.addEventListener('load', all);
+})();

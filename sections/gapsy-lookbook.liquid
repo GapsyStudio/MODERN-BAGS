@@ -17,7 +17,7 @@
     {%- if s.text != blank -%}<p class="gapsy-lookbook__text">{{ s.text }}</p>{%- endif -%}
   </div>
   <div class="gapsy-lookbook__sticky" data-lookbook-sticky>
-    <div class="gapsy-lookbook__track" data-lookbook-track>
+    <div class="gapsy-lookbook__track" data-lookbook-track data-swipe-row>
       <div class="gapsy-lookbook__intro gapsy-lookbook__intro--desktop">
         {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile -%}
         {%- if s.text != blank -%}<p class="gapsy-lookbook__text">{{ s.text }}</p>{%- endif -%}
@@ -64,6 +64,7 @@
       {%- endif -%}
     </div>
     <div class="gapsy-lookbook__progress" aria-hidden="true"><span data-lookbook-progress></span></div>
+    <div class="gapsy-swipe-progress" aria-hidden="true" data-swipe-progress hidden><span></span></div>
   </div>
 </section>
 
@@ -87,7 +88,7 @@
   .gapsy-lookbook__img { display: block; width: 120%; height: 100%; margin-left: -10%; will-change: transform; }
   .gapsy-lookbook__img img, .gapsy-lookbook__img svg { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--gapsy-ease); }
   @media (hover: hover) { a.gapsy-lookbook__frame:hover img { transform: scale(1.05); } }
-  .gapsy-lookbook__num { position: absolute; z-index: 1; top: -0.62em; right: -0.15em; font-family: var(--gapsy-font-display); font-size: 6rem; line-height: 1; background: var(--gapsy-text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; }
+  .gapsy-lookbook__num { position: absolute; z-index: 1; top: -0.62em; right: -0.15em; font-family: var(--gapsy-font-display); font-size: 6rem; line-height: 1; background: var(--gapsy-text-gradient-dark); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; }
   .gapsy-lookbook__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.75rem; font-family: var(--gapsy-font-condensed); text-transform: uppercase; }
   .gapsy-lookbook__cap-title { font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
   .gapsy-lookbook__frame { position: relative; }

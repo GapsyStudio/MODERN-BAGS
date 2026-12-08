@@ -5,7 +5,6 @@
   Rendered in layout/theme.liquid right after 'color-palette'.
 {%- endcomment -%}
 {{ 'gapsy-anton-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-{{ 'gapsy-alumni-500.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 <style>
   @font-face { font-family: 'Anton'; src: url('{{ 'gapsy-anton-400.woff2' | asset_url }}') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Playfair Display'; src: url('{{ 'gapsy-playfair-400-italic.woff2' | asset_url }}') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
@@ -31,6 +30,8 @@
     --gapsy-text-grad-to: {{ settings.gapsy_text_gradient_to | default: '#ff7368' }};
     --gapsy-gradient: linear-gradient(90deg, var(--gapsy-grad-from) 0%, var(--gapsy-grad-to) 100%);
     --gapsy-text-gradient: linear-gradient(180deg, var(--gapsy-text-grad-from) 0%, var(--gapsy-text-grad-to) 100%);
+    /* Readable gradient for text on white (WCAG 3:1 for large text). */
+    --gapsy-text-gradient-dark: linear-gradient(180deg, var(--gapsy-grad-from) 0%, {{ settings.gapsy_text_dark_gradient_to | default: '#c2410c' }} 100%);
   }
 </style>
 {{ 'lenis.css' | asset_url | stylesheet_tag }}

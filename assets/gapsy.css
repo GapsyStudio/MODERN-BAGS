@@ -234,3 +234,12 @@ svg.gapsy-card__image { object-fit: cover; padding: 0; }
   .gapsy-badge__ring { animation: none; }
   .gapsy-js .gapsy-pre { opacity: 1; animation: none; }
 }
+
+/* ---------- Swipe-row progress (mobile carousels) — JS in gapsy-reveal.js ---------- */
+.gapsy-swipe-progress { display: none; }
+@media (max-width: 991px) {
+  .gapsy-swipe-progress { display: block; position: relative; height: 2px; margin: 1rem var(--gapsy-gutter) 0; overflow: hidden; background: color-mix(in srgb, currentColor 15%, transparent); }
+  .gapsy-cats .gapsy-swipe-progress, .gapsy-products .gapsy-swipe-progress { margin-inline: 0; }
+  .gapsy-swipe-progress[hidden] { display: none; }
+  .gapsy-swipe-progress span { display: block; height: 100%; width: 30%; background: currentColor; will-change: transform; }
+}

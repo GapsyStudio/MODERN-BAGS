@@ -3,7 +3,8 @@
   Data: logo (image or store name text), menu (Navigation → handle from "menu_handle", default main-menu),
   optional "Cart (n)" item, CTA link with arrow, round avatar linking to the customer account.
   JS: assets/gapsy-header.js — intro fade-in after the preloader, mobile menu, hide-on-scroll (optional).
-  Mobile (<992px): logo + cart + burger, full-screen menu.
+  Mobile (<992px): logo + cart + burger, full-screen menu: own menu (mobile-menu) where collection links
+  get a 64×80 preview, a featured product card, Account + Search row. Items cascade in (stagger 40 ms).
 {%- endcomment -%}
 {%- liquid
   assign menu = section.settings.menu
@@ -75,21 +76,72 @@
     </div>
   </div>
 
+  {%- liquid
+    # Mobile menu: its own menu (mobile-menu), falls back to the desktop one.
+    assign m_menu = section.settings.mobile_menu
+    if m_menu == blank and section.settings.mobile_menu_handle != blank
+      assign m_menu = linklists[section.settings.mobile_menu_handle]
+    endif
+    if m_menu == blank or m_menu.links.size == 0
+      assign m_menu = menu
+    endif
+    assign m_product = section.settings.menu_product
+    if m_product == blank and section.settings.menu_collection_handle != blank
+      assign m_product = collections[section.settings.menu_collection_handle].products.first
+    endif
+  -%}
   <div class="gapsy-header__menu" id="GapsyMenu-{{ section.id }}" data-menu hidden>
-    <ul class="gapsy-header__menu-list">
-      {%- for link in menu.links -%}
-        <li><a href="{{ link.url }}" class="gapsy-header__menu-link" data-menu-link>{{ link.title }}</a></li>
-      {%- endfor -%}
-      {%- if section.settings.show_cart -%}
-        <li><a href="{{ routes.cart_url }}" class="gapsy-header__menu-link" data-menu-link data-cart-open>{{ section.settings.cart_label }} (<span data-cart-count>{{ cart.item_count }}</span>)</a></li>
-      {%- endif -%}
-    </ul>
-    {%- if section.settings.cta_label != blank -%}
-      <a href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}" class="gapsy-link gapsy-header__menu-cta" data-menu-link>
-        <span class="gapsy-link__label">{{ section.settings.cta_label }}</span>
-        {%- render 'gapsy-icon', icon: 'arrow', class: 'gapsy-link__icon' -%}
+    <nav class="gapsy-header__menu-nav" aria-label="Mobile">
+      <ul class="gapsy-header__menu-list" role="list">
+        {%- for link in m_menu.links -%}
+          {%- liquid
+            assign thumb = blank
+            if link.type == 'collection_link'
+              assign thumb = link.object.featured_image | default: link.object.products.first.featured_image
+            elsif link.type == 'product_link'
+              assign thumb = link.object.featured_image
+            endif
+          -%}
+          {%- if thumb != blank -%}
+            <li class="gapsy-header__menu-item gapsy-header__menu-item--cat" data-menu-link>
+              <a href="{{ link.url }}" class="gapsy-header__menu-cat"{% if link.active %} aria-current="page"{% endif %}>
+                {{ thumb | image_url: width: 160 | image_tag: class: 'gapsy-header__menu-thumb', alt: '', loading: 'lazy' }}
+                <span class="gapsy-header__menu-cat-title">{{ link.title }}</span>
+                {%- render 'gapsy-icon', icon: 'arrow', class: 'gapsy-header__menu-arrow' -%}
+              </a>
+            </li>
+          {%- else -%}
+            <li class="gapsy-header__menu-item" data-menu-link>
+              <a href="{{ link.url }}" class="gapsy-header__menu-link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- if section.settings.show_menu_product and m_product != blank -%}
+      <a href="{{ m_product.url }}" class="gapsy-header__menu-card" data-menu-link>
+        {%- if m_product.featured_image -%}
+          {{ m_product.featured_image | image_url: width: 240 | image_tag: class: 'gapsy-header__menu-card-img', alt: '', loading: 'lazy' }}
+        {%- endif -%}
+        <span class="gapsy-header__menu-card-body">
+          <span class="gapsy-header__menu-card-label">{{ section.settings.menu_product_label }}</span>
+          <span class="gapsy-header__menu-card-title">{{ m_product.title }}</span>
+          <span class="gapsy-header__menu-card-price">{{ m_product.price | money }}</span>
+        </span>
       </a>
     {%- endif -%}
+
+    <div class="gapsy-header__menu-util" data-menu-link>
+      <a href="{{ routes.account_url }}" class="gapsy-header__menu-util-link">
+        {%- render 'gapsy-icon', icon: 'user', class: 'gapsy-header__menu-util-icon' -%}
+        <span>{{ section.settings.avatar_label }}</span>
+      </a>
+      <a href="{{ routes.search_url }}" class="gapsy-header__menu-util-link">
+        {%- render 'gapsy-icon', icon: 'search', class: 'gapsy-header__menu-util-icon' -%}
+        <span>{{ section.settings.search_label }}</span>
+      </a>
+    </div>
   </div>
 </div>
 
@@ -135,10 +187,24 @@
     .gapsy-header__icon-close { display: none; }
     .gapsy-header.is-open .gapsy-header__icon-open { display: none; }
     .gapsy-header.is-open .gapsy-header__icon-close { display: block; }
-    .gapsy-header__menu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--gapsy-header-h) + 1.5rem) var(--gapsy-gutter) 2rem; background: var(--gh-bg, #fff); }
-    .gapsy-header__menu-list { display: flex; flex-direction: column; gap: 0.25rem; }
-    .gapsy-header__menu-link { display: inline-block; font-family: var(--gapsy-font-display); font-size: 3rem; line-height: 1.15; text-transform: uppercase; }
-    .gapsy-header__menu-cta { --gapsy-link-size-m: 2.5rem; }
+    .gapsy-header__menu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--gapsy-header-h) + 1rem) var(--gapsy-gutter) 1.5rem; background: var(--gh-bg, #fff); }
+    .gapsy-header__menu-list { display: flex; flex-direction: column; }
+    .gapsy-header__menu-item--cat + .gapsy-header__menu-item:not(.gapsy-header__menu-item--cat) { margin-top: 1rem; }
+    .gapsy-header__menu-cat { display: flex; align-items: center; gap: 1rem; min-height: 2.75rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+    .gapsy-header__menu-thumb { flex: none; width: 4rem; height: 5rem; object-fit: cover; background: var(--gapsy-surface); }
+    .gapsy-header__menu-cat-title { flex: 1; font-family: var(--gapsy-font-display); font-size: 1.75rem; line-height: 1.1; text-transform: uppercase; }
+    .gapsy-header__menu-arrow { width: 1.25rem; height: 1.25rem; flex: none; }
+    .gapsy-header__menu-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--gapsy-font-condensed); font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-transform: uppercase; }
+    .gapsy-header__menu-link[aria-current], .gapsy-header__menu-cat[aria-current] .gapsy-header__menu-cat-title { color: var(--gapsy-primary); }
+    .gapsy-header__menu-card { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--gapsy-surface); }
+    .gapsy-header__menu-card-img { flex: none; width: 5rem; height: 6.25rem; object-fit: cover; }
+    .gapsy-header__menu-card-body { display: flex; flex-direction: column; gap: 0.25rem; }
+    .gapsy-header__menu-card-label { font-family: var(--gapsy-font-serif); font-style: italic; font-size: 0.9375rem; color: var(--gapsy-grey-80); }
+    .gapsy-header__menu-card-title { font-family: var(--gapsy-font-display); font-size: 1.25rem; line-height: 1.1; text-transform: uppercase; }
+    .gapsy-header__menu-card-price { font-size: 0.9375rem; }
+    .gapsy-header__menu-util { display: flex; gap: 1.5rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+    .gapsy-header__menu-util-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 1rem; font-weight: 500; text-transform: uppercase; }
+    .gapsy-header__menu-util-icon { width: 1.25rem; height: 1.25rem; }
   }
 {% endstylesheet %}
 
@@ -162,6 +228,13 @@
     { "type": "text", "id": "cart_label", "label": "Cart label", "default": "Cart" },
     { "type": "checkbox", "id": "show_search", "label": "Show search icon", "default": true },
     { "type": "text", "id": "search_label", "label": "Search accessible label", "default": "Search" },
+    { "type": "header", "content": "Mobile menu" },
+    { "type": "link_list", "id": "mobile_menu", "label": "Mobile menu", "info": "Collection links show a 64 × 80 preview. Empty = the menu above." },
+    { "type": "text", "id": "mobile_menu_handle", "label": "Mobile menu handle (fallback)", "default": "mobile-menu" },
+    { "type": "checkbox", "id": "show_menu_product", "label": "Show featured product card", "default": true },
+    { "type": "text", "id": "menu_product_label", "label": "Card label", "default": "Bestseller of the week" },
+    { "type": "product", "id": "menu_product", "label": "Featured product", "info": "Empty = first product of the collection below." },
+    { "type": "text", "id": "menu_collection_handle", "label": "Fallback collection handle", "default": "best-sellers" },
     { "type": "header", "content": "Call to action" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Start shopping" },
     { "type": "url", "id": "cta_url", "label": "Button link", "info": "Empty = all products." },

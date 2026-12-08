@@ -24,7 +24,7 @@
   <div class="gapsy-container">
     {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile -%}
 
-    <ul class="gapsy-products__grid" role="list">
+    <ul class="gapsy-products__grid" role="list" data-swipe-row>
       {%- if col != blank and col.products_count > 0 -%}
         {%- assign shown = 0 -%}
         {%- for product in col.products -%}
@@ -46,6 +46,7 @@
         {%- endfor -%}
       {%- endif -%}
     </ul>
+    <div class="gapsy-swipe-progress" aria-hidden="true" data-swipe-progress hidden><span></span></div>
 
     {%- if s.link_label != blank -%}
       <div class="gapsy-products__more" data-products-more>

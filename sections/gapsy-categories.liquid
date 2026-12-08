@@ -3,7 +3,7 @@
   Data: blocks "Category" → a collection (title, URL and image come from it; each can be overridden),
   bottom text + "Learn more" link.
   JS: assets/gapsy-categories.js — heading letters, cards rise in a stagger, photos settle from zoom.
-  Mobile: cards become a horizontal swipe row with scroll-snap.
+  Mobile: cards become a horizontal swipe row with scroll-snap and a 2px progress bar (gapsy-reveal.js).
 {%- endcomment -%}
 {%- assign s = section.settings -%}
 <section
@@ -15,7 +15,7 @@
   <div class="gapsy-container">
     {%- render 'gapsy-heading', text: s.heading, size: s.heading_size, em_size: s.em_size, size_mobile: s.heading_size_mobile -%}
 
-    <ul class="gapsy-cats__list" role="list">
+    <ul class="gapsy-cats__list" role="list" data-swipe-row>
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
@@ -42,6 +42,7 @@
         </li>
       {%- endfor -%}
     </ul>
+    <div class="gapsy-swipe-progress" aria-hidden="true" data-swipe-progress hidden><span></span></div>
 
     {%- if s.text != blank or s.link_label != blank -%}
       <div class="gapsy-cats__foot" data-cats-foot>

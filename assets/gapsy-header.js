@@ -24,13 +24,19 @@
     const setOpen = (open) => {
       el.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      const links = menu.querySelectorAll('[data-menu-link]');
+      gsap.killTweensOf([menu, links]);
       if (open) {
         menu.hidden = false;
         Gapsy.lenis && Gapsy.lenis.stop();
-        if (!reduce) gsap.fromTo(menu.querySelectorAll('[data-menu-link]'), { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.05 });
+        if (!reduce) {
+          gsap.fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'none' });
+          gsap.fromTo(links, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'expo.out', stagger: 0.04, delay: 0.05 });
+        }
       } else {
-        menu.hidden = true;
         Gapsy.lenis && Gapsy.lenis.start();
+        if (reduce) { menu.hidden = true; return; }
+        gsap.to(menu, { autoAlpha: 0, duration: 0.2, ease: 'power1.in', onComplete: () => { menu.hidden = true; gsap.set([menu, links], { clearProps: 'all' }); } });
       }
     };
     const onToggle = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');

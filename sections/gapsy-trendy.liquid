@@ -62,18 +62,20 @@
   .gapsy-trendy__note { position: absolute; width: 13.5em; font-family: var(--gapsy-font-condensed); font-size: 1.625em; line-height: 1.2; text-transform: uppercase; color: rgba(52, 58, 63, 0.9); }
   .gapsy-trendy__note--1 { right: 2.5rem; top: 3.46em; text-align: right; width: 8em; }
   .gapsy-trendy__note--2 { left: 43.06em; top: 16.96em; text-align: center; width: 8.35em; }
-  .gapsy-trendy__note--3 { left: 1.54em; top: 28.54em; width: 8.1em; }
+  /* Sits over the photo: white text on a dark backing for contrast. */
+  .gapsy-trendy__note--3 { left: 1.54em; top: 28.54em; width: 8.1em; box-sizing: content-box; padding: 0.4em 0.5em; color: #fff; background: rgba(0, 0, 0, 0.35); }
   @media (max-width: 991px) {
     /* Mobile: the same idea as desktop on a 40em canvas (1em = 2.5vw): square on the right,
        TRENDY BAGS crosses its top-left edge, STYLE crosses its bottom edge. No grow on scroll. */
     .gapsy-trendy { font-size: calc(100vw / 40); --clip: inset(15.4% 5% 7.7% 25%); --clip-to: var(--clip); }
     .gapsy-trendy__stage { height: 52em; }
     .gapsy-trendy__model { left: 11em; top: 3em; width: 26em; height: 45em; }
-    .gapsy-trendy__title { left: 0.125em; top: 0.6em; font-size: 8em; }
+    .gapsy-trendy__title { left: var(--gapsy-gutter); top: 0.6em; font-size: 8em; } /* align to the 16px page gutter */
     .gapsy-trendy__line-mask--2 { padding-left: 1.2em; }
     .gapsy-trendy__word { left: 3.4em; top: 6.75em; font-size: 6.5em; line-height: 1; }
     .gapsy-trendy__notes { position: static; height: auto; display: grid; gap: 1.25rem; padding: 1.5rem var(--gapsy-gutter) 3rem; font-size: 1rem; }
     .gapsy-trendy__note, .gapsy-trendy__note--1, .gapsy-trendy__note--2, .gapsy-trendy__note--3 { position: static; width: auto; max-width: 16rem; font-size: 1.25rem; text-align: left; }
+    .gapsy-trendy__note--3 { padding: 0; color: rgba(52, 58, 63, 0.9); background: none; }
     .gapsy-trendy__note--2 { justify-self: end; text-align: right; }
   }
 {% endstylesheet %}
@@ -99,8 +101,8 @@
     { "type": "header", "content": "Colours" },
     { "type": "color", "id": "gradient_from", "label": "Square gradient, left", "default": "#e3262b" },
     { "type": "color", "id": "gradient_to", "label": "Square gradient, right", "default": "#ffb562" },
-    { "type": "color", "id": "text_gradient_from", "label": "Text on square, top", "default": "#ffdd89" },
-    { "type": "color", "id": "text_gradient_to", "label": "Text on square, bottom", "default": "#ff7368" },
+    { "type": "color", "id": "text_gradient_from", "label": "Text on square, top", "default": "#ffffff" },
+    { "type": "color", "id": "text_gradient_to", "label": "Text on square, bottom", "default": "#fff0dc" },
     { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
     { "type": "header", "content": "Section" },
     { "type": "checkbox", "id": "grow_on_scroll", "label": "Grow the square on scroll", "default": true },

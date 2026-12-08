@@ -75,6 +75,13 @@
         "default": "#ff7368"
       },
       {
+        "type": "color",
+        "id": "gapsy_text_dark_gradient_to",
+        "label": "Text gradient on white, bottom",
+        "info": "Gradient text on light backgrounds (lookbook numbers, marquee, 404) runs from Brand gradient, left to this colour. Keep it dark enough for contrast.",
+        "default": "#c2410c"
+      },
+      {
         "type": "textarea",
         "id": "gapsy_swatch_colors",
         "label": "Swatch colours",

@@ -40,7 +40,7 @@
 
     <div class="gapsy-hero__model{% if s.intro_animation %} gapsy-pre{% endif %}" data-hero-model>
       <div class="gapsy-hero__model-inner" data-hero-model-inner>
-        {%- render 'gapsy-image', image: s.model_image, sizes: '(min-width: 992px) 52vw, 90vw', loading: 'eager', class: 'gapsy-hero__model-img' -%}
+        {%- render 'gapsy-image', image: s.model_image, sizes: '(min-width: 992px) 52vw, 90vw', loading: 'eager', priority: true, class: 'gapsy-hero__model-img' -%}
       </div>
     </div>
 
