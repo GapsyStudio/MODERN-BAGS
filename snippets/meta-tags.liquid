@@ -35,6 +35,12 @@
       assign page_description = collection.description | strip_html | truncate: 160
     elsif request.page_type == 'collection' and collection.handle != 'all'
       assign page_description = collection.title | append: ' by MODERN BAGS: leather handbags for every day. Free shipping from $150 and 30-day returns.'
+    elsif request.page_type == 'list-collections'
+      assign page_description = 'Browse MODERN BAGS collections: everyday totes, statement shoulder bags and mini bags in soft leather.'
+    elsif request.page_type == 'cart'
+      assign page_description = 'Your MODERN BAGS cart. Free shipping from $150 and 30-day returns on every bag.'
+    elsif request.page_type == 'search'
+      assign page_description = 'Search MODERN BAGS for everyday, statement and mini handbags.'
     else
       assign page_description = settings.gapsy_seo_home_description | default: page_description
     endif
