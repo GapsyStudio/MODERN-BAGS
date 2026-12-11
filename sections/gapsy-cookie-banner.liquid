@@ -1,0 +1,289 @@
+{%- comment -%}
+  Gapsy: cookie banner styled for Modern Bags.
+  - Appears once per visitor (localStorage "gapsy-consent"), after the preloader/intro plus the "Delay" setting.
+  - Passes the choice to Shopify's Customer Privacy API: "Accept all" allows analytics/marketing, "Essential only" declines them.
+    Fires a "gapsy:consent" event on document with "all" or "essential".
+  - All copy, colours, position and the delay are section settings (Footer group in the theme editor).
+  - In the theme editor it is always visible so it can be edited.
+  - Turn off Shopify's own banner (Settings → Customer privacy) so visitors do not see two banners.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign policy_url = s.policy_url
+  if policy_url == blank and shop.privacy_policy
+    assign policy_url = shop.privacy_policy.url
+  endif
+-%}
+{%- if s.enabled -%}
+  <div
+    class="gapsy-cookie"
+    data-gapsy-cookie
+    data-pos="{{ s.position }}"
+    data-delay="{{ s.delay }}"
+    role="region"
+    aria-label="{{ s.title | escape }}"
+    hidden
+    style="--gc-bg: {{ s.bg }}; --gc-fg: {{ s.text_color }}; --gc-accent: {{ s.accent }}; --gc-accent-fg: {{ s.accent_text }}; --gc-border: {{ s.border }}; --gc-r: {{ s.radius | divided_by: 16.0 }}rem; --gc-br: {{ s.button_radius | divided_by: 16.0 }}rem;"
+  >
+    <p class="gapsy-cookie__title">{{ s.title }}</p>
+    <p class="gapsy-cookie__text">
+      {{ s.body }}
+      {%- if s.show_policy and policy_url != blank %}
+        <a href="{{ policy_url }}">{{ s.policy_label }}</a>
+      {%- endif -%}
+    </p>
+    <div class="gapsy-cookie__actions">
+      <button type="button" class="gapsy-cookie__btn gapsy-cookie__btn--accept" data-consent="all">{{ s.accept_label }}</button>
+      <button type="button" class="gapsy-cookie__btn" data-consent="essential">{{ s.essential_label }}</button>
+    </div>
+  </div>
+  <style>
+    .gapsy-cookie { position: fixed; z-index: 2147483000; bottom: 1.5rem; width: min(25rem, calc(100vw - 3rem)); box-sizing: border-box;
+      padding: 1.25rem 1.25rem 1.125rem; background: var(--gc-bg); color: var(--gc-fg); border: 1px solid var(--gc-border); border-radius: var(--gc-r);
+      box-shadow: 0 20px 50px rgb(0 0 0 / 0.14); font-family: var(--gapsy-font-sans, inherit); font-size: 0.875rem; line-height: 1.5; text-align: left;
+      opacity: 0; transform: translateY(1rem); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .gapsy-cookie[data-pos="left"] { left: 1.5rem; }
+    .gapsy-cookie[data-pos="right"] { right: 1.5rem; }
+    .gapsy-cookie[data-pos="center"] { left: 50%; margin-left: max(-12.5rem, calc(-50vw + 1.5rem)); }
+    .gapsy-cookie.is-in { opacity: 1; transform: none; }
+    .gapsy-cookie__title { margin: 0 0 0.5rem; color: inherit; line-height: 1.1; font-family:var(--gapsy-font-display, inherit);font-weight:400;font-size:2rem;line-height:1;text-transform:uppercase; }
+    .gapsy-cookie__text { margin: 0 0 1rem; opacity: 0.78; }
+    .gapsy-cookie__text a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .gapsy-cookie__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .gapsy-cookie__btn { flex: 1 1 auto; min-height: 2.75rem; margin: 0; padding: 0 1.1rem; border: 1px solid var(--gc-fg); border-radius: var(--gc-br);
+      background: transparent; color: var(--gc-fg); font-family: inherit; line-height: 1; cursor: pointer; transition: opacity 0.25s; font-family:var(--gapsy-font-condensed, inherit);font-size:1.25rem;text-transform:uppercase;letter-spacing:0.02em; }
+    .gapsy-cookie__btn--accept { background: var(--gc-accent); color: var(--gc-accent-fg); border-color: var(--gc-accent); }
+    .gapsy-cookie__btn:hover { opacity: 0.82; }
+    .gapsy-cookie__btn:focus-visible, .gapsy-cookie__text a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    @media (max-width: 479px) {
+      .gapsy-cookie[data-pos] { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; width: auto; margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gapsy-cookie { transition: none; transform: none; } }
+  </style>
+  <script>
+    (function () {
+      var el = document.querySelector('[data-gapsy-cookie]');
+      if (!el || el.dataset.ready) return;
+      el.dataset.ready = '1';
+      var KEY = 'gapsy-consent';
+      var design = !!(window.Shopify && window.Shopify.designMode);
+
+      function privacy(cb) {
+        var S = window.Shopify;
+        if (S && S.customerPrivacy) return cb(S.customerPrivacy);
+        if (S && S.loadFeatures) {
+          S.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (err) {
+            cb(!err && S.customerPrivacy ? S.customerPrivacy : null);
+          });
+        } else cb(null);
+      }
+      function stored() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
+      // Preloader / intro still on screen?
+      function busy() {
+        if (/(^|\s)(gapsy-preloading|gapsy-pl|gapsy-lock)(\s|$)/.test(document.documentElement.className)) return true;
+        var p = document.querySelector('[class*="preloader"]');
+        if (!p) return false;
+        var c = getComputedStyle(p), r = p.getBoundingClientRect();
+        return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0.05 && r.width > 0 && r.height > 0;
+      }
+      function show() {
+        el.hidden = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
+      }
+      function save(all) {
+        var v = all ? 'all' : 'essential';
+        try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+        privacy(function (api) {
+          if (api && api.setTrackingConsent) api.setTrackingConsent({ analytics: all, marketing: all, preferences: all, sale_of_data: all }, function () {});
+        });
+        document.dispatchEvent(new CustomEvent('gapsy:consent', { detail: v }));
+        el.classList.remove('is-in');
+        setTimeout(function () { el.hidden = true; }, 700);
+      }
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent]');
+        if (b) save(b.getAttribute('data-consent') === 'all');
+      });
+
+      if (design) { show(); return; }
+      if (stored()) return;
+
+      function start() {
+        var delay = (parseFloat(el.dataset.delay) || 0) * 1000, t0 = Date.now();
+        (function tick() {
+          if (busy() && Date.now() - t0 < 12000) return setTimeout(tick, 300);
+          setTimeout(show, delay);
+        })();
+      }
+      function begin() {
+        privacy(function (api) {
+          // Already decided through Shopify (another banner or an earlier visit)? Then stay hidden.
+          var c = api && api.currentVisitorConsent ? api.currentVisitorConsent() : null;
+          if (c && c.analytics && c.analytics !== '') return;
+          start();
+        });
+      }
+      document.readyState === 'complete' ? begin() : window.addEventListener('load', begin);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gapsy cookie banner",
+  "tag": "div",
+  "class": "gapsy-section gapsy-cookie-section",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show cookie banner",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Delay after the page is ready",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "s",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "right",
+          "label": "Bottom right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Cookies"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Text",
+      "default": "We only use essential cookies to keep the store working, like your cart and preferences. With your OK, Shopify can also use analytics cookies to help us improve the store."
+    },
+    {
+      "type": "text",
+      "id": "accept_label",
+      "label": "Accept button",
+      "default": "Accept all"
+    },
+    {
+      "type": "text",
+      "id": "essential_label",
+      "label": "Decline button",
+      "default": "Essential only"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show policy link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "policy_label",
+      "label": "Policy link text",
+      "default": "Privacy policy"
+    },
+    {
+      "type": "url",
+      "id": "policy_url",
+      "label": "Policy link",
+      "info": "Empty = the store's privacy policy (Settings → Policies)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accept button",
+      "default": "#db2128"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Accept button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Shape"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gapsy cookie banner"
+    }
+  ]
+}
+{% endschema %}

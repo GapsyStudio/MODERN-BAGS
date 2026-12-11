@@ -42,9 +42,14 @@
         "col_contact"
       ],
       "settings": {}
+    },
+    "gapsy_cookie": {
+      "type": "gapsy-cookie-banner",
+      "settings": {}
     }
   },
   "order": [
-    "gapsy_footer"
+    "gapsy_footer",
+    "gapsy_cookie"
   ]
 }
