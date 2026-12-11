@@ -67,6 +67,8 @@
       el.dataset.ready = '1';
       var KEY = 'gapsy-consent';
       var design = !!(window.Shopify && window.Shopify.designMode);
+      // Footer sections can be faded/transformed by scroll animations: keep the fixed banner outside them.
+      if (!design) document.body.appendChild(el);
 
       function privacy(cb) {
         var S = window.Shopify;
