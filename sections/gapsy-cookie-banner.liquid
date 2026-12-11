@@ -82,7 +82,7 @@
       function stored() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
       // Preloader / intro still on screen?
       function busy() {
-        if (/(^|\s)(gapsy-preloading|gapsy-pl|gapsy-lock)(\s|$)/.test(document.documentElement.className)) return true;
+        if (/(^|\s)(gapsy-preloading|gapsy-lock)(\s|$)/.test(document.documentElement.className)) return true;
         var p = document.querySelector('[class*="preloader"]');
         if (!p) return false;
         var c = getComputedStyle(p), r = p.getBoundingClientRect();
